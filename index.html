@@ -408,6 +408,16 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
 }
 .test-note b{font-weight:700;white-space:nowrap}
 .test-note span{min-width:0}
+.share-btn{
+  display:inline-flex;align-items:center;gap:8px;margin:0;margin-inline-start:10px;
+  vertical-align:middle;
+  padding:9px 15px;border-radius:999px;border:1px solid #E8D9C5;background:#FFFDFA;
+  color:#8A5334;font-size:13.5px;font-weight:600;
+}
+.hero .cta{vertical-align:middle}
+.share-btn:hover{background:#FFF6E9;border-color:#E4CBA6}
+.share-btn svg{width:16px;height:16px;flex:0 0 auto}
+.waiting .share-btn{margin:2px 0 0}
 .flag[hidden]{display:none}   /* the old peer's flag used to stay on the waiting screen */
 
 @media (max-width:900px){
@@ -464,6 +474,7 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
         <span data-i18n="cta">ابدأ الشات</span>
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M11 4l6 6-6 6M4 10h13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
       </button>
+      <button class="share-btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.4 10.8l7.2-4.2M8.4 13.2l7.2 4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i18n="shareBtn">ابعت اللينك لحد</span></button>
       <p class="legal">
         <span data-i18n="legal18">+18 فقط. لما تبدأ الشات أنت موافق على</span>
         <a href="#terms" data-i18n="terms">الشروط</a> <span data-i18n="andWord">و</span> <a href="#privacy" data-i18n="privacy">سياسة الخصوصية</a>.
@@ -548,6 +559,7 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
         <div class="spinner" aria-hidden="true"></div>
         <h2 id="waitTitle">بندور على غريب…</h2>
         <p data-i18n="waitSub">الطابور باللهجة بس، عشان أول كلمة تبقى مفهومة.</p>
+        <button class="share-btn" id="shareBtn2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.4 10.8l7.2-4.2M8.4 13.2l7.2 4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i18n="shareWait">مفيش حد؟ ابعت اللينك لصاحبك</span></button>
         <p class="wait-note hidden" id="waitNote"></p>
         <button class="ghost-btn" id="cancelBtn" type="button" data-i18n="cancel">إلغاء</button>
       </div>
@@ -1021,6 +1033,10 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
       blockYes: 'أيوه، احجبه', blockNo: 'لا، كمّل',
       blocked: 'اتحجب. مش هيتطابق معاك تاني لحد ما تقفل الصفحة.',
       filtered: 'شيلنا كلمة من الرسالة. خلينا نحترم بعض.',
+      shareBtn: 'ابعت اللينك لحد', shareWait: 'مفيش حد؟ ابعت اللينك لصاحبك',
+      shareTitle: 'غرباء',
+      shareLine: 'تعالى نجرّب غرباء: بتتكلم مع غريب واحد بس بلهجتك، من غير تسجيل.',
+      shareCopied: 'اللينك اتنسخ، ابعته لأي حد.',
       reconnecting: 'الاتصال اتقطع، بنحاول تاني…',
       noOneYet: 'مفيش حد موجود دلوقتي على اللهجة دي. سيب الصفحة مفتوحة، أو ارجع وغيّر اللهجة.',
       widenedNote: 'مفيش حد باللهجة دي لحد دلوقتي، فبنوسّع الدايرة لأي لهجة عربية.',
@@ -1085,6 +1101,10 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
       blockYes: 'Yes, block', blockNo: 'No, keep chatting',
       blocked: 'Blocked. You will not be matched with them again until you close the page.',
       filtered: 'We removed a word from that message. Let us keep it civil.',
+      shareBtn: 'Send the link to a friend', shareWait: 'Nobody here? Send the link to a friend',
+      shareTitle: 'Ghurabayn',
+      shareLine: 'Try Ghurabayn: talk to one stranger who shares your dialect, no sign-up.',
+      shareCopied: 'Link copied. Send it to anyone.',
       reconnecting: 'Connection lost, reconnecting…',
       noOneYet: 'Nobody is waiting on this dialect right now. Leave the page open, or go back and pick another.',
       widenedNote: 'Nobody is on your dialect yet, so we widened the search to any Arabic dialect.',
@@ -1117,6 +1137,7 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
     messages: $('messages'), qText: $('qText'), encLine: $('encLine'), encBadge: $('encBadge'),
     timer: $('timer'), typingRow: $('typingRow'), input: $('input'), sendBtn: $('sendBtn'),
     composer: $('composer'), skipBtn: $('skipBtn'), blockBtn: $('blockBtn'),
+    shareBtn: $('shareBtn'), shareBtn2: $('shareBtn2'),
     homeBtn: $('homeBtn'), cancelBtn: $('cancelBtn'), chatWho: $('chatWho'),
     peerAvatar: $('peerAvatar'), peerName: $('peerName'), peerFlag: $('peerFlag'),
     peerCountry: $('peerCountry'), prompts: $('prompts'), emptyHint: $('emptyHint'),
@@ -1666,6 +1687,48 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
     });
   }
 
+  /* ---------- share ---------- */
+
+  function siteLink() {
+    var u = location.origin + location.pathname;
+    return u.replace(/index\.html$/, '');
+  }
+
+  function legacyCopy(link) {
+    var ta = document.createElement('textarea');
+    ta.value = link;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) toast(t.shareCopied);
+    else window.prompt(t.shareCopied, link);
+  }
+
+  function copyLink(link) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function () { toast(t.shareCopied); }, function () { legacyCopy(link); });
+      return;
+    }
+    legacyCopy(link);
+  }
+
+  function shareSite() {
+    var link = siteLink();
+    if (navigator.share) {
+      navigator.share({ title: t.shareTitle, text: t.shareLine, url: link }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;    // they closed the share sheet
+        copyLink(link);
+      });
+      return;
+    }
+    copyLink(link);
+  }
+
   /* ---------- socket ---------- */
 
   function send(obj) {
@@ -1886,6 +1949,10 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
       onPrimary: function () { hideOverlay(); send({ t: 'block' }); },
       onSecondary: function () { hideOverlay(); }
     });
+  });
+
+  [els.shareBtn, els.shareBtn2].forEach(function (b) {
+    if (b) b.addEventListener('click', shareSite);
   });
 
   els.composer.addEventListener('submit', async function (e) {
