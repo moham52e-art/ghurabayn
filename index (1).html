@@ -1,0 +1,1998 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>غرباء — غريب بيشبهك، شات واحد</title>
+<meta name="description" content="اضغط ابدأ وتتكلم مع غريب واحد بس بيشبهك في اللهجة. من غير حساب، من غير بروفايل، والرسائل مش بتتخزن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F4F1EA;
+  --cream-2:#ECE7DD;
+  --ink:#152730;
+  --muted:#5D6E72;
+  --line:#DBD5C8;
+  --pink:#C2542F;
+  --violet:#0E6F6B;
+  --yellow:#0E7C7B;
+  --yellow-dark:#0B6A69;
+  --green:#DDEDE7;
+  --green-ink:#175E4E;
+  --card:#FFFFFF;
+  --shadow:0 18px 40px -18px rgba(21,39,48,.28);
+  --radius:14px;
+  --font:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none !important}
+
+/* ---------- header ---------- */
+.site-header{
+  max-width:1120px;margin:0 auto;padding:22px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:34px;height:34px}
+.wordmark{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.header-right{display:flex;align-items:center;gap:14px}
+.next-link{font-size:14px;color:var(--muted);text-decoration:none}
+.next-link:hover{color:var(--ink)}
+.online-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--green);color:var(--green-ink);
+  font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;
+}
+.online-pill .dot{width:7px;height:7px;border-radius:50%;background:#0E7C7B;display:inline-block}
+.lang-btn{
+  border:1px solid var(--line);background:transparent;color:var(--ink);
+  border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;
+}
+.lang-btn:hover{background:#fff}
+
+/* ---------- hero ---------- */
+.hero{
+  max-width:1120px;margin:0 auto;padding:56px 24px 40px;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+}
+.hero h1{
+  font-size:clamp(40px,6vw,66px);line-height:1.03;letter-spacing:-.03em;
+  font-weight:800;margin:0 0 22px;
+}
+.hero h1 .grad{
+  background:linear-gradient(95deg,var(--violet) 0%,var(--pink) 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+html[dir="rtl"] .hero h1{letter-spacing:0;line-height:1.18;font-weight:700}
+.sub{font-size:17px;line-height:1.7;color:#33474E;max-width:34em;margin:0 0 26px}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(120deg,var(--violet),var(--yellow));color:#F7F4EE;border:0;border-radius:var(--radius);
+  padding:16px 24px;font-size:17px;font-weight:700;
+  box-shadow:0 2px 0 rgba(21,39,48,.10);
+  transition:transform .12s ease,background .12s ease;
+}
+.cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+html[dir="ltr"] .cta svg{transform:none}
+html[dir="rtl"] .cta svg{transform:scaleX(-1)}
+.legal{font-size:13px;color:var(--muted);margin:14px 0 26px}
+.legal a{color:var(--muted);text-decoration:underline}
+.features{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;font-size:14.5px;color:#33474E}
+.features li{display:flex;align-items:center;gap:10px}
+.features svg{width:19px;height:19px;color:#4C6167;flex:0 0 auto}
+
+/* ---------- hero art ---------- */
+.hero-art{display:flex;justify-content:center}
+.mock-card{
+  width:100%;max-width:360px;background:var(--cream-2);
+  border:1px solid #E2DCCF;border-radius:22px;padding:14px;
+  box-shadow:var(--shadow);transform:rotate(-1.6deg);
+}
+html[dir="rtl"] .mock-card{transform:rotate(1.6deg)}
+.mock-head{display:flex;align-items:center;gap:8px;padding:4px 6px 12px;border-bottom:1px solid #DBD5C8;margin-bottom:12px}
+.mini-mark{display:inline-flex}
+.mini-mark i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.mini-mark i:first-child{background:var(--ink)}
+.mini-mark i:last-child{background:var(--yellow);margin-inline-start:-4px}
+.mock-name{font-size:13.5px;font-weight:600;color:#33474E;display:inline-flex;align-items:center;gap:5px}
+.flag{width:20px;height:14px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(21,39,48,.12);vertical-align:-1px;display:inline-block}
+.mock-body{display:flex;flex-direction:column;gap:10px}
+.bubble{
+  max-width:80%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5;
+  background:#fff;border:1px solid #E2DCCF;box-shadow:0 1px 1px rgba(21,39,48,.04);
+}
+.bubble.me{align-self:flex-end;background:#0E7C7B;border-color:#0E7C7B;color:#F7F4EE}
+.ttt{
+  align-self:center;display:grid;grid-template-columns:repeat(3,34px);gap:6px;
+  background:#fff;border:1px solid #E2DCCF;border-radius:14px;padding:10px;
+}
+.ttt span{
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  background:#F4F1EA;border-radius:8px;font-size:16px;font-weight:700;
+}
+.ttt .x{color:var(--ink)}.ttt .o{color:var(--pink)}
+.bubble.typing{width:58px;display:flex;gap:4px;justify-content:center;padding:14px}
+.bubble.typing i{width:6px;height:6px;border-radius:50%;background:#8FA0A4;animation:blink 1.2s infinite}
+.bubble.typing i:nth-child(2){animation-delay:.2s}
+.bubble.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+
+/* ---------- faq ---------- */
+.faq{max-width:760px;margin:20px auto 0;padding:32px 24px 48px}
+.faq h2{font-size:26px;letter-spacing:-.01em;margin:0 0 18px}
+.qa{border-top:1px solid var(--line);padding:16px 0}
+.qa dt{font-weight:700;font-size:16px;margin-bottom:6px}
+.qa dd{margin:0;color:#33474E;font-size:15px;line-height:1.65}
+
+.site-footer{
+  border-top:1px solid var(--line);max-width:1120px;margin:0 auto;
+  padding:22px 24px 40px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+  color:var(--muted);font-size:13.5px;
+}
+.site-footer nav{display:flex;gap:16px}
+.site-footer a{text-decoration:none}
+.site-footer a:hover{color:var(--ink)}
+
+/* ---------- chat view ---------- */
+.chat-view{
+  position:fixed;inset:0;display:flex;flex-direction:column;background:var(--cream);
+}
+.chat-header{
+  display:flex;align-items:center;gap:10px;justify-content:center;
+  padding:12px 16px;border-bottom:1px solid var(--line);position:relative;
+  background:rgba(251,245,235,.94);backdrop-filter:blur(6px);
+}
+.chat-header .icon-btn:first-child{position:absolute;inset-inline-start:10px}
+.chat-header .icon-btn:last-child{position:absolute;inset-inline-end:10px}
+.icon-btn{
+  border:0;background:transparent;color:#33474E;width:34px;height:34px;
+  display:inline-flex;align-items:center;justify-content:center;border-radius:9px;
+}
+.icon-btn:hover{background:#E7E2D7}
+.icon-btn svg{width:20px;height:20px}
+html[dir="ltr"] .chat-header .icon-btn:first-child svg{transform:none}
+html[dir="rtl"] .chat-header .icon-btn:first-child svg{transform:scaleX(-1)}
+.chat-who{display:inline-flex;align-items:center;gap:6px}
+.chat-who{font-weight:600;font-size:15px}
+.chat-badge{
+  font-size:11px;font-weight:700;color:var(--green-ink);background:var(--green);
+  padding:3px 8px;border-radius:999px;
+}
+.chat-main{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center}
+.waiting{
+  margin:auto;text-align:center;padding:32px 24px;display:flex;flex-direction:column;
+  align-items:center;gap:10px;color:#33474E;
+}
+.waiting h2{font-size:20px;margin:8px 0 0}
+.waiting p{color:var(--muted);font-size:14.5px;max-width:26em;margin:0}
+.spinner{
+  width:38px;height:38px;border-radius:50%;
+  border:3px solid #DFDACD;border-top-color:var(--pink);animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ghost-btn{
+  margin-top:10px;background:transparent;border:1px solid var(--line);border-radius:10px;
+  padding:9px 16px;font-size:14px;color:#33474E;
+}
+.ghost-btn:hover{background:#fff}
+
+.thread{width:100%;max-width:720px;padding:20px 16px 8px;display:flex;flex-direction:column;gap:6px}
+.sys{text-align:center;color:#33474E;font-size:14.5px;margin:4px 0}
+.sys.small{color:var(--muted);font-size:12.5px;margin:0}
+.messages{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.messages li{display:flex}
+.messages li.me{justify-content:flex-end}
+.messages li .txt{
+  max-width:78%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.55;
+  background:#fff;border:1px solid #E2DCCF;box-shadow:0 1px 1px rgba(21,39,48,.04);
+  white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;
+}
+.messages li.me .txt{background:#0E7C7B;border-color:#0E7C7B;color:#F7F4EE}
+.messages li.note .txt{background:transparent;border:0;color:var(--muted);font-size:12.5px;box-shadow:none;max-width:100%}
+.typing-row{padding:8px 4px 16px}
+.dots{display:inline-flex;gap:4px;background:#fff;border:1px solid #E2DCCF;border-radius:14px;padding:12px 14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#8FA0A4;animation:blink 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}
+.dots i:nth-child(3){animation-delay:.4s}
+
+.composer{
+  display:flex;align-items:center;gap:8px;padding:12px 14px;
+  border-top:1px solid var(--line);background:rgba(251,245,235,.96);
+  max-width:760px;margin:0 auto;width:100%;
+}
+.skip-btn{
+  display:inline-flex;align-items:center;gap:6px;background:transparent;
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px;color:#33474E;
+}
+.skip-btn:hover{background:#fff}
+.skip-btn kbd{font-family:inherit;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+.msg-input{
+  flex:1;min-width:0;border:1.5px solid #C9C3B6;background:#fff;border-radius:12px;
+  padding:13px 15px;font-size:15px;font-family:inherit;color:var(--ink);outline:none;
+}
+.msg-input:focus{border-color:#9FB2B5}
+.msg-input:disabled{background:#EDE9E0;color:#8B989B}
+.send-btn{
+  width:46px;height:46px;border-radius:12px;border:0;background:var(--yellow);color:#F7F4EE;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.send-btn svg{width:20px;height:20px}
+html[dir="rtl"] .send-btn svg{transform:scaleX(-1)}
+.send-btn:disabled{opacity:.55}
+
+.toast{
+  position:fixed;inset-inline:0;bottom:84px;margin:0 auto;width:max-content;max-width:88%;
+  background:#33251B;color:#F4F1EA;font-size:13.5px;padding:10px 16px;border-radius:999px;
+  box-shadow:var(--shadow);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:24px;gap:34px}
+  .hero-art{order:-1}
+  .mock-card{transform:none;max-width:330px}
+  .site-header{padding:16px}
+  .next-link{display:none}
+}
+@media (max-width:520px){
+  .hero h1{font-size:38px}
+  .features{font-size:14px}
+  .chat-badge{display:none}
+}
+
+/* ---------- dialect picker ---------- */
+.dialects{margin:0 0 18px}
+.dialects-label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  border:1.5px solid var(--line);background:#fff;color:#33474E;
+  border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:600;
+  transition:border-color .12s ease,background .12s ease,color .12s ease;
+}
+.chip:hover{border-color:#D6C4A8}
+.chip.is-on{background:var(--violet);border-color:var(--violet);color:#F7F4EE}
+
+/* ---------- mock card extras ---------- */
+.mock-timer{margin-inline-start:auto;font-size:12px;font-weight:700;color:#5D6E72;font-variant-numeric:tabular-nums}
+.mock-q{
+  font-size:13px;line-height:1.5;color:#33474E;background:#FBF0E4;border:1px dashed #E7D3A8;
+  border-radius:12px;padding:9px 12px;margin-bottom:12px;
+}
+
+/* ---------- chat header timer ---------- */
+.timer{
+  font-size:13px;font-weight:700;color:#33474E;background:#E7E2D7;
+  padding:4px 9px;border-radius:999px;font-variant-numeric:tabular-nums;
+  min-width:46px;text-align:center;
+}
+.timer.low{background:#F7DDD4;color:#A03A22}
+
+/* ---------- opening question ---------- */
+.qcard{
+  background:#FBF0E4;border:1px solid #E8CDBB;border-radius:16px;
+  padding:14px 16px;margin:6px 0 14px;
+}
+.qlabel{
+  display:inline-block;font-size:11px;font-weight:700;color:#A64B2A;
+  letter-spacing:.02em;margin-bottom:6px;
+}
+.qcard p{margin:0;font-size:16.5px;line-height:1.55;font-weight:600;color:#1E333B}
+
+/* ---------- overlay ---------- */
+.overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(251,245,235,.86);backdrop-filter:blur(4px);padding:24px;z-index:20;
+}
+.overlay-card{
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:26px 24px;max-width:400px;width:100%;text-align:center;
+  box-shadow:var(--shadow);
+}
+.overlay-card h2{margin:0 0 10px;font-size:22px;letter-spacing:-.01em}
+.overlay-card p{margin:0 0 20px;color:#33474E;font-size:14.5px;line-height:1.6}
+.ov-actions{display:flex;flex-direction:column;gap:9px}
+.cta.small{padding:13px 20px;font-size:15.5px;justify-content:center}
+.cta:disabled{opacity:.6;cursor:default}
+
+/* ============ warmer palette (warm sand + terracotta + amber) ============ */
+:root{
+  --cream:#FAF1E6;
+  --cream-2:#F4E7D5;
+  --ink:#2B211A;
+  --muted:#7A6552;
+  --line:#E8D9C5;
+  --pink:#C75B39;
+  --violet:#B4512F;
+  --yellow:#C75B39;
+  --yellow-dark:#A94A2C;
+  --terra:#C75B39;
+  --amber:#E0A458;
+  --green:#E6EFE2;
+  --green-ink:#3D6B47;
+}
+body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 60%),var(--cream)}
+.cta{background:linear-gradient(120deg,var(--terra),var(--amber));color:#FFF8F1;box-shadow:0 10px 24px -12px rgba(199,91,57,.7)}
+.chip.is-on{background:var(--terra);border-color:var(--terra);color:#FFF8F1}
+.bubble.me{background:linear-gradient(135deg,#D2683F,#C75B39);border-color:#C75B39;color:#FFF8F1}
+.messages li.me .txt{background:linear-gradient(135deg,#D2683F,#C75B39);border-color:#C75B39;color:#FFF8F1}
+.send-btn{background:linear-gradient(135deg,var(--terra),var(--amber));color:#FFF8F1}
+.qcard{background:#FDF0DC;border-color:#EFD3AF}
+.qlabel{color:#A8502C}
+
+/* ============ the chat as a room with someone in it ============ */
+.chat-view{
+  background:
+    radial-gradient(900px 420px at 15% 0%,#FCEBD6 0%,transparent 55%),
+    radial-gradient(700px 420px at 95% 100%,#F7E3CE 0%,transparent 60%),
+    var(--cream);
+  padding:24px 16px;
+  align-items:center;
+  justify-content:center;
+}
+.room{
+  width:100%;max-width:760px;height:100%;max-height:calc(100vh - 48px);
+  display:flex;flex-direction:column;
+  background:#FFFCF8;border:1px solid var(--line);border-radius:26px;
+  box-shadow:0 30px 60px -34px rgba(90,52,32,.45), 0 2px 0 rgba(255,255,255,.7) inset;
+  overflow:hidden;position:relative;
+}
+.room-head{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;
+  border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FFFDFA,#FDF6EC);
+  position:static;
+}
+.room-head .icon-btn:first-child{position:static}
+.room-tools{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.room-tools .icon-btn:last-child{position:static}
+.peer{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{
+  width:42px;height:42px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;font-weight:700;font-size:17px;color:#FFF8F1;
+  background:linear-gradient(135deg,#D2683F,#A94A2C);
+  box-shadow:0 6px 14px -8px rgba(169,74,44,.8);
+}
+.peer-meta{display:flex;flex-direction:column;min-width:0}
+.peer-name{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.peer-sub{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+.room-body{flex:1;overflow-y:auto;padding:18px 18px 6px;display:flex;flex-direction:column}
+.thread{width:100%;max-width:none;padding:0;gap:6px}
+.qcard{
+  position:sticky;top:-18px;z-index:2;
+  border-radius:16px;padding:13px 15px;margin:0 0 14px;
+  box-shadow:0 8px 18px -16px rgba(90,52,32,.5);
+}
+.qcard p{font-size:15.5px;margin:5px 0 8px}
+.prompts{display:flex;flex-wrap:wrap;gap:6px}
+.prompt{
+  background:#FFFCF8;border:1px solid #EFD3AF;color:#8A5334;border-radius:999px;
+  padding:6px 11px;font-size:12.5px;line-height:1.4;text-align:start;
+}
+.prompt:hover{background:#FFF3E2;border-color:var(--amber)}
+.messages{margin:0;gap:10px}
+.messages li .txt{
+  background:#fff;border:1px solid #F0E4D4;border-radius:18px 18px 18px 6px;
+  box-shadow:0 6px 14px -12px rgba(90,52,32,.55);padding:11px 15px;font-size:15px;
+}
+.messages li.me .txt{border-radius:18px 18px 6px 18px}
+.empty-hint{
+  text-align:center;color:#B39C86;font-size:12.5px;line-height:1.6;
+  margin:14px auto 6px;max-width:26em;
+}
+.composer{
+  border-top:1px solid var(--line);background:#FFFDFA;padding:12px 14px;
+  max-width:none;margin:0;
+}
+.msg-input{border-color:#E8D9C5;background:#fff}
+.msg-input:focus{border-color:var(--terra)}
+.skip-btn{border-color:#E8D9C5;color:#7A6552;background:#FFFCF8}
+.overlay{position:absolute;border-radius:26px;background:rgba(250,241,230,.92)}
+/* ---------- test notice ---------- */
+.test-note{
+  display:flex;gap:9px;align-items:flex-start;
+  background:#FFF6E9;border:1px solid #F2DDC0;color:#7A5334;
+  border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;margin:0 0 22px;
+}
+.test-note b{font-weight:700;white-space:nowrap}
+.test-note span{min-width:0}
+.share-btn{
+  display:inline-flex;align-items:center;gap:8px;margin:0;margin-inline-start:10px;
+  vertical-align:middle;
+  padding:9px 15px;border-radius:999px;border:1px solid #E8D9C5;background:#FFFDFA;
+  color:#8A5334;font-size:13.5px;font-weight:600;
+}
+.hero .cta{vertical-align:middle}
+.share-btn:hover{background:#FFF6E9;border-color:#E4CBA6}
+.share-btn svg{width:16px;height:16px;flex:0 0 auto}
+.waiting .share-btn{margin:2px 0 0}
+.flag[hidden]{display:none}   /* the old peer's flag used to stay on the waiting screen */
+
+@media (max-width:900px){
+  .chat-view{padding:0}
+  .room{max-height:100vh;height:100vh;border-radius:0;border:0}
+  .qcard{position:static}
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- ================= landing ================= -->
+<div id="landing" class="view">
+
+  <header class="site-header">
+    <a class="brand" href="/" id="brandHome">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
+        <rect x="1" y="6" width="24" height="24" rx="8" fill="#33251B"/>
+        <circle cx="9" cy="16" r="2.1" fill="#FBF5EB"/><circle cx="17" cy="16" r="2.1" fill="#FBF5EB"/>
+        <path d="M9 21.5c1.6 2 5.4 2 7 0" stroke="#FBF5EB" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="30" cy="28" r="12" fill="#F3C55B"/>
+        <circle cx="26" cy="25" r="1.9" fill="#33251B"/><circle cx="34" cy="25" r="1.9" fill="#33251B"/>
+        <path d="M26 31c1.5 1.8 4.5 1.8 6 0" stroke="#33251B" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="wordmark">غرباء</span>
+    </a>
+
+    <nav class="header-right">
+      <span class="online-pill"><span class="dot"></span><span id="onlineCount">…</span> <span data-i18n="onlineWord">متصل</span></span>
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-copy">
+      <h1>
+        <span data-i18n="h1a">اتنين غرباء.</span><br>
+        <span class="grad" data-i18n="h1b">بس بيتكلموا زيك.</span>
+      </h1>
+      <p class="sub" data-i18n="sub">اضغط ابدأ وتتكلم مع غريب واحد بس، بيشبهك في اللهجة. من غير حساب، من غير بروفايل، والرسائل مش بتتخزن أبدًا.</p>
+
+      <div class="dialects">
+        <span class="dialects-label" data-i18n="dialectLabel">هتتكلم بأي لهجة؟</span>
+        <div class="chips" role="group" aria-label="dialect">
+          <button type="button" class="chip is-on" data-dialect="eg" data-i18n="d_eg">مصري</button>
+          <button type="button" class="chip" data-dialect="gulf" data-i18n="d_gulf">خليجي</button>
+          <button type="button" class="chip" data-dialect="lev" data-i18n="d_lev">شامي</button>
+        </div>
+      </div>
+
+      <button class="cta" id="startBtn" type="button">
+        <span data-i18n="cta">ابدأ الشات</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M11 4l6 6-6 6M4 10h13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+      <button class="share-btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.4 10.8l7.2-4.2M8.4 13.2l7.2 4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i18n="shareBtn">ابعت اللينك لحد</span></button>
+      <p class="legal">
+        <span data-i18n="legal18">+18 فقط. لما تبدأ الشات أنت موافق على</span>
+        <a href="#terms" data-i18n="terms">الشروط</a> <span data-i18n="andWord">و</span> <a href="#privacy" data-i18n="privacy">سياسة الخصوصية</a>.
+      </p>
+      <p class="test-note"><b data-i18n="testBadge">نسخة تجريبية</b> <span data-i18n="testNote">الموقع لسه تحت التجربة: مفيش إشراف ولا فريق دعم، ومفيش حسابات. لو حد ضايقك، اضغط الحجب وامشي.</span></p>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="f1">باللهجة، مش بالبلد</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 1 6 6c0 3-2 4-2 6H8c0-2-2-3-2-6a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 19h6M10 22h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="f2">الموقع بيبدأ السؤال</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="f3">٥ دقايق، والاتنين بيقرروا يكمّلوا</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="mock-card">
+        <div class="mock-head">
+          <span class="mini-mark"><i></i><i></i></span>
+          <span class="mock-name"><span data-i18n="mockFrom">غريب مصري</span> <img class="flag" src="https://flagcdn.com/w40/eg.png" alt=""></span>
+          <span class="mock-timer">4:38</span>
+        </div>
+        <div class="mock-q" data-i18n="mockQ">آخر حاجة ضحكت من قلبك كانت إيه؟</div>
+        <div class="mock-body">
+          <div class="bubble them" data-i18n="mockM1">مشهد في الشارع، واحد بيجري ورا توكتوك 😅</div>
+          <div class="bubble me" data-i18n="mockM2">لا دا أنا شوفت نفس المنظر</div>
+          <div class="bubble them" data-i18n="mockM3">مستحيل! إنت فين؟</div>
+          <div class="bubble me typing"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="faq" id="faq">
+    <h2 data-i18n="faqTitle">أسئلة</h2>
+    <dl>
+      <div class="qa"><dt data-i18n="q1">إيه غرباء؟</dt><dd data-i18n="a1">موقع بتتكلم فيه مع غريب واحد بس، واحد لواحد، بلهجتك. تختار مصري أو خليجي أو شامي، ويوصلك بحد بيشبهك في الكلام، من أي مكان في العالم.</dd></div>
+      <div class="qa"><dt data-i18n="q2">محتاج حساب؟</dt><dd data-i18n="a2">لا. مفيش تسجيل، مفيش اسم، مفيش بروفايل، ومفيش إعدادات قبل الشات. تختار لهجتك وتضغط ابدأ.</dd></div>
+      <div class="qa"><dt data-i18n="q3">مين بيبدأ الكلام؟</dt><dd data-i18n="a3">الموقع. أول ما تتوصلوا الاتنين بتشوفوا نفس السؤال، فتبدأوا من حاجة تتكلموا فيها بدل «هاي» و«إنت منين».</dd></div>
+      <div class="qa"><dt data-i18n="q4">الشات بيفضل مفتوح؟</dt><dd data-i18n="a4">الشات بيقفل بعد ٥ دقايق. لو الاتنين عايزين يكمّلوا، بيضغطوا «نكمّل» ويبدأ الوقت من جديد. لو واحد بس، الشات بيخلص.</dd></div>
+      <div class="qa"><dt data-i18n="q5">الشات بيتحفظ؟</dt><dd data-i18n="a5">مفيش نسخة عندنا. الرسايل بتتشفر على جهازك وتتفك عند الطرف التاني بس، ومش بنحفظ منها حاجة. بس الرسايل بتمر على سيرفرات عامة مجانية مش بتاعتنا، فمتكتبش فيها تفاصيل شخصية.</dd></div>
+      <div class="qa"><dt data-i18n="q6">لو حد وحش؟</dt><dd data-i18n="a6">اضغط بدّل وامشي، أو اضغط الإبلاغ. اللي تبلّغ عنه مش هيتطابق معاك تاني.</dd></div>
+      <div class="qa"><dt data-i18n="q7">مين يقدر يستخدمه؟</dt><dd data-i18n="a7">الكبار بس: لازم تكون ١٨ سنة أو أكبر.</dd></div>
+    </dl>
+  </section>
+
+  <footer class="site-footer">
+    <p data-i18n="footNote">الرسايل بتمر بينكم على سيرفرات عامة، ومفيش نسخة منها عندنا.</p>
+    <nav>
+      <a href="#terms" data-i18n="terms">الشروط</a>
+      <a href="#privacy" data-i18n="privacy">سياسة الخصوصية</a>
+      <a href="#support" data-i18n="support">الدعم</a>
+    </nav>
+  </footer>
+</div>
+
+<!-- ================= chat ================= -->
+<div id="chat" class="view chat-view hidden">
+  <div class="room">
+
+    <header class="room-head">
+      <button class="icon-btn" id="homeBtn" type="button" aria-label="اخرج">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="peer">
+        <span class="avatar" id="peerAvatar">؟</span>
+        <span class="peer-meta">
+          <span class="peer-name" id="peerName">بندور…</span>
+          <span class="peer-sub"><img class="flag" id="peerFlag" alt="" hidden><span id="peerCountry"></span></span>
+        </span>
+      </div>
+
+      <div class="room-tools">
+        <span class="timer hidden" id="timer">5:00</span>
+        <span class="chat-badge" id="encBadge" data-i18n="encShort">مشفّر</span>
+        <button class="icon-btn" id="blockBtn" type="button" aria-label="حجب" data-i18n-aria="blockAria">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M6.2 17.8l11.6-11.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="room-body" id="roomBody">
+      <div id="waiting" class="waiting hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2 id="waitTitle">بندور على غريب…</h2>
+        <p data-i18n="waitSub">الطابور باللهجة بس، عشان أول كلمة تبقى مفهومة.</p>
+        <button class="share-btn" id="shareBtn2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.4 10.8l7.2-4.2M8.4 13.2l7.2 4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i18n="shareWait">مفيش حد؟ ابعت اللينك لصاحبك</span></button>
+        <p class="wait-note hidden" id="waitNote"></p>
+        <button class="ghost-btn" id="cancelBtn" type="button" data-i18n="cancel">إلغاء</button>
+      </div>
+
+      <div id="thread" class="thread hidden">
+        <div class="qcard">
+          <span class="qlabel" data-i18n="qLabel">سؤال البداية</span>
+          <p id="qText"></p>
+          <div class="prompts" id="prompts"></div>
+        </div>
+        <p class="sys small" id="encLine" data-i18n="encLong">مشفّر من جهازك لجهاز الطرف التاني. مفيش نسخة عندنا، والرسايل بتمر على سيرفرات عامة مجانية، فمتبعتش تفاصيل شخصية.</p>
+        <ul id="messages" class="messages"></ul>
+        <p class="empty-hint" id="emptyHint" data-i18n="emptyHint">لسه مفيش كلام. ابدأ من السؤال اللي فوق، أو من واحدة من الاقتراحات.</p>
+        <div id="typingRow" class="typing-row hidden"><span class="dots"><i></i><i></i><i></i></span></div>
+      </div>
+    </main>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <h2 id="ovTitle"></h2>
+        <p id="ovBody"></p>
+        <div class="ov-actions">
+          <button type="button" class="cta small" id="ovPrimary"></button>
+          <button type="button" class="ghost-btn" id="ovSecondary"></button>
+        </div>
+      </div>
+    </div>
+
+    <form class="composer" id="composer">
+      <button type="button" class="skip-btn" id="skipBtn"><span data-i18n="skip">بدّل</span><kbd>Esc</kbd></button>
+      <input id="input" class="msg-input" type="text" autocomplete="off" data-i18n-ph="placeholder" placeholder="رد على السؤال…" maxlength="1000" disabled>
+      <button type="submit" class="send-btn" id="sendBtn" aria-label="إرسال" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor"/></svg>
+      </button>
+    </form>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+/* GB_NET — browser-to-browser transport over a public MQTT broker.
+ *
+ * The hosted build is a static page, so there is no server to run matchmaking.
+ * Visitors meet on shared topics instead:
+ *   lobby  ghurabayn/v1/lobby/<dialect>   presence, and the pairing notice
+ *   room   ghurabayn/v1/r/<room>          the conversation itself
+ *
+ * Pairing: both people broadcast "here" while searching. Of any two, only the
+ * lower id publishes the pair notice, and both sides read it from the lobby.
+ * No accept round trip, so there is nothing to race.
+ *
+ * Message content is end-to-end encrypted by app.js before it is published, so
+ * the broker (and anyone reading the topic) sees ciphertext only.
+ *
+ * Swap-in point for a real backend: replace this file. It emits the same events
+ * the Node server in /server emits, so app.js does not change.
+ */
+(function () {
+  'use strict';
+
+  var DURATION = 5 * 60 * 1000;
+
+  // ?ns=... keeps a test run in its own namespace on the shared broker
+  var NS = (function () {
+    try {
+      var v = new URLSearchParams(location.search).get('ns');
+      return v ? v.replace(/[^a-z0-9]/gi, '').slice(0, 12) + '/' : '';
+    } catch (_) { return ''; }
+  })();
+
+  var QUESTIONS = {
+    eg: [
+      'إيه أكتر حاجة عملتها في حياتك ولسه بتفتكرها وتضحك؟',
+      'لو معاك بكرة يوم كامل فاضي ومفيش نت، هتعمله إيه؟',
+      'آخر حاجة ضحكت من قلبك كانت إيه؟',
+      'إيه أحسن نصيحة حد قالهالك وطلعت صح؟'
+    ],
+    gulf: [
+      'وش أكثر شي سويته وكل ما تذكره تضحك؟',
+      'لو عندك بكرة يوم كامل فاضي وما فيه نت، وش بتسوي؟',
+      'آخر مرة ضحكت من قلبك، على وش كانت؟',
+      'وش أفضل نصيحة أحد قالها لك وطلعت صح؟'
+    ],
+    lev: [
+      'شو أكتر شي عملته بحياتك وكل ما تتذكرو بتضحك؟',
+      'لو عندك بكرا يوم كامل فاضي وما في نت، شو بتعمل؟',
+      'آخر مرة ضحكت من قلبك، على شو كانت؟',
+      'شو أحسن نصيحة حدا قالها إلك وطلعت صح؟'
+    ]
+  };
+
+  function rid(n) {
+    var s = '', chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    for (var i = 0; i < n; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+
+  var myId = rid(10);
+  var cc = (function () {
+    try {
+      var m = (navigator.language || 'en').match(/[-_]([A-Za-z]{2})$/);
+      return m ? m[1].toUpperCase() : 'XX';
+    } catch (_) { return 'XX'; }
+  })();
+
+  var client = null;
+  var onEvent = function () {};
+  var searching = false;
+  var dialect = 'eg';
+  var room = null;
+  var peerId = null;
+  var peerCC = 'XX';
+  var blocked = {};
+  var seen = {};
+  var endsAt = 0;
+  var yes = {};
+  var expired = false;
+  var tick = null, presence = null, ping = null;
+  var lastPeer = 0;
+  var lastPub = null;
+  var joinedRooms = {};
+  var widenAt = 0;        // when the same-dialect wait becomes too long
+  var widened = false;    // now also listening on the any-Arabic queue
+  var WIDEN_MS = 10000;
+
+  var LOG = [];
+  function log(x) { LOG.push(Date.now() % 100000 + ' ' + x); if (LOG.length > 300) LOG.shift(); }
+
+  function emit(t, data) { log('emit ' + t); onEvent(Object.assign({ t: t }, data || {})); }
+
+  function lobbyTopic() { return 'ghurabayn/v1/' + NS + 'lobby/' + dialect; }
+  function roomTopic() { return 'ghurabayn/v1/' + NS + 'r/' + room; }
+  function anyTopic() { return 'ghurabayn/v1/' + NS + 'lobby/any'; }
+
+  function onlineCount() {
+    var now = Date.now(), n = 1;
+    Object.keys(seen).forEach(function (k) { if (now - seen[k] < 20000) n++; });
+    return n;
+  }
+
+  function pub(topic, obj) {
+    if (!client || !client.connected) { log('pub-dropped ' + obj.t + ' not connected'); return; }
+    log('pub ' + obj.t + ' -> ' + topic);
+    client.publish(topic, JSON.stringify(obj), { qos: 0 });
+  }
+
+  function startPresence() {
+    stopPresence();
+    var beat = function () {
+      if (!searching || room) return;
+      if (!widened && widenAt && Date.now() > widenAt) {
+        widened = true;
+        client.subscribe(anyTopic());
+        emit('widened', {});
+      }
+      pub(lobbyTopic(), { t: 'here', id: myId, cc: cc, d: dialect, ts: Date.now() });
+      if (widened) pub(anyTopic(), { t: 'here', id: myId, cc: cc, d: dialect, w: 1, ts: Date.now() });
+      emit('online', { online: onlineCount() });
+    };
+    beat();
+    presence = setInterval(beat, 2500);
+  }
+
+  function stopPresence() { clearInterval(presence); presence = null; }
+
+  function enterRoom(roomId, peer, question, peerCountry, peerDialect) {
+    if (joinedRooms[roomId]) return;
+    joinedRooms[roomId] = true;
+    room = roomId;
+    peerId = peer;
+    peerCC = peerCountry || 'XX';
+    searching = false;
+    yes = {};
+    expired = false;
+    lastPeer = Date.now();
+    stopPresence();
+    client.subscribe(roomTopic());
+    pub(roomTopic(), { t: 'join', from: myId, cc: cc });
+    endsAt = Date.now() + DURATION;
+    clearInterval(tick);
+    tick = setInterval(function () {
+      if (endsAt - Date.now() <= 0 && !expired) {
+        expired = true;
+        yes = {};
+        emit('timeup', {});
+      }
+    }, 500);
+    clearInterval(ping);
+    ping = setInterval(function () {
+      pub(roomTopic(), { t: 'ping', from: myId });
+      if (Date.now() - lastPeer > 25000) leaveRoom('left');
+    }, 8000);
+    var list = QUESTIONS[dialect] || QUESTIONS.eg;
+    emit('matched', {
+      room: roomId,
+      peer: { country: peerCC, dialect: peerDialect || dialect },
+      question: question || list[Math.floor(Math.random() * list.length)],
+      endsAt: endsAt,
+      serverNow: Date.now(),
+      duration: DURATION
+    });
+  }
+
+  function leaveRoom(reason) {
+    if (!room) return;
+    pub(roomTopic(), { t: 'bye', from: myId });
+    try { client.unsubscribe(roomTopic()); } catch (_) {}
+    clearInterval(tick); tick = null;
+    clearInterval(ping); ping = null;
+    room = null;
+    peerId = null;
+    expired = false;
+    widened = false;
+    if (reason) emit('peer_left', { reason: reason });
+  }
+
+  function handle(topic, m) {
+    if (!m || !m.t) return;
+    log('recv ' + m.t + ' from ' + (m.from || m.id) + ' on ' + topic);
+    if (m.from === myId || m.id === myId) return;   // never act on our own echo
+
+    if (topic === lobbyTopic() || (widened && topic === anyTopic())) {
+      if (m.t === 'here') {
+        seen[m.id] = Date.now();
+        emit('online', { online: onlineCount() });
+        if (!searching || room) return;
+        if (blocked[m.id]) return;
+        if (m.id === myId) return;
+        if (myId > m.id) return;                     // only the lower id pairs
+        var list = QUESTIONS[dialect] || QUESTIONS.eg;
+        var q = list[Math.floor(Math.random() * list.length)];
+        var r = rid(12);
+        pub(topic, { t: 'pair', a: myId, b: m.id, room: r, ccA: cc, ccB: m.cc || 'XX', dA: dialect, dB: m.d || dialect, question: q });
+        enterRoom(r, m.id, q, m.cc || 'XX', m.d || dialect);
+        return;
+      }
+      if (m.t === 'pair' && m.a !== m.b && m.b === myId && searching && !room) {
+        if (blocked[m.a]) {                          // they cannot pull us back in
+          pub(topic, { t: 'pair_no', from: myId, b: m.a, room: m.room });
+          return;
+        }
+        enterRoom(m.room, m.a, m.question, m.ccA, m.dA);
+        return;
+      }
+      if (m.t === 'pair_no' && m.b === myId && room && m.room === room) {
+        // the other side will not take the pairing: back to the queue, quietly
+        leaveRoom();
+        searching = true;
+        widened = false;
+        widenAt = Date.now() + WIDEN_MS;
+        client.subscribe(lobbyTopic());
+        startPresence();
+        emit('queued', { dialect: dialect, waiting: onlineCount() });
+        return;
+      }
+      return;
+    }
+
+    if (room && topic === roomTopic()) {
+      lastPeer = Date.now();
+      if (m.t === 'bye') { leaveRoom('left'); return; }
+      if (m.t === 'join') { if (lastPub) pub(roomTopic(), lastPub); return; }
+      if (m.t === 'ping') return;
+      if (m.t === 'extend') {
+        yes[m.from] = true;
+        if (yes[myId] && yes[m.from]) {
+          yes = {}; expired = false;
+          endsAt = Date.now() + DURATION;
+          emit('extended', { endsAt: endsAt, serverNow: Date.now(), duration: DURATION });
+        } else {
+          emit('extend_ask', { fromPeer: true });
+        }
+        return;
+      }
+      if (m.t === 'msg' || m.t === 'pub' || m.t === 'typing') emit(m.t, m);
+    }
+  }
+
+  // Tried in order. Everyone starts with the first, so in the normal case every
+  // visitor is on the same relay; a network that filters one falls through to the
+  // next instead of showing a dead page.
+  var BROKERS = [
+    'wss://broker.emqx.io:8084/mqtt',
+    'wss://broker.hivemq.com:8884/mqtt',
+    'wss://test.mosquitto.org:8081/mqtt'
+  ];
+  var brokerIndex = 0;
+
+  function connectBroker() {
+    var url = BROKERS[brokerIndex];
+    log('broker ' + url);
+    var settled = false;
+
+    client = mqtt.connect(url, {
+      clientId: 'gb_' + myId,
+      clean: true,
+      keepalive: 30,
+      reconnectPeriod: 3000,
+      connectTimeout: 6000
+    });
+
+    var giveUp = setTimeout(function () {
+      if (!settled) { settled = true; nextBroker('timeout'); }
+    }, 7000);
+
+    function nextBroker(why) {
+      clearTimeout(giveUp);
+      log('broker failed: ' + why);
+      try { client.end(true); } catch (_) {}
+      brokerIndex++;
+      if (brokerIndex >= BROKERS.length) {
+        brokerIndex = 0;
+        emit('netstatus', { connected: false });
+        setTimeout(connectBroker, 5000);
+        return;
+      }
+      connectBroker();
+    }
+
+    client.on('connect', function () {
+      settled = true;
+      clearTimeout(giveUp);
+      emit('netstatus', { connected: true });
+      if (room) client.subscribe(roomTopic());
+      emit('welcome', { id: myId, online: onlineCount(), dialect: dialect });
+      if (searching) startPresence();
+    });
+    client.on('message', function (topic, payload) {
+      var m;
+      try { m = JSON.parse(payload.toString()); } catch (_) { return; }
+      handle(topic, m);
+    });
+    client.on('close', function () { if (settled) emit('netstatus', { connected: false }); });
+    client.on('error', function () { if (!settled) nextBroker('error'); });
+  }
+
+  var NET = {
+    init: function (opts) {
+      onEvent = (opts && opts.onEvent) || function () {};
+      if (typeof mqtt === 'undefined') {
+        emit('error', { message: 'broker library did not load' });
+        return;
+      }
+      connectBroker();
+    },
+
+    send: function (o) {
+      switch (o.t) {
+        case 'start':
+          dialect = o.dialect || dialect;
+          searching = true;
+          widened = false;
+          widenAt = Date.now() + WIDEN_MS;
+          if (room) leaveRoom();
+          client.subscribe(lobbyTopic());
+          startPresence();
+          emit('queued', { dialect: dialect, waiting: onlineCount() });
+          break;
+        case 'skip':
+          leaveRoom('skipped');
+          NET.send({ t: 'start', dialect: dialect });
+          break;
+        case 'leave':
+          searching = false;
+          widened = false;
+          widenAt = 0;
+          stopPresence();
+          leaveRoom();
+          emit('idle', {});
+          break;
+        case 'report':
+          if (peerId) blocked[peerId] = true;
+          leaveRoom('skipped');
+          emit('reported', {});
+          NET.send({ t: 'start', dialect: dialect });
+          break;
+        case 'block':
+          if (peerId) blocked[peerId] = true;
+          leaveRoom('blocked');
+          emit('blocked', {});
+          break;
+        case 'msg':
+          pub(roomTopic(), { t: 'msg', from: myId, iv: o.iv, ct: o.ct, enc: o.enc, text: o.text });
+          break;
+        case 'pub':
+          lastPub = { t: 'pub', from: myId, key: o.key };
+          pub(roomTopic(), lastPub);
+          break;
+        case 'typing':
+          if (room) pub(roomTopic(), { t: 'typing', from: myId, on: !!o.on });
+          break;
+        case 'extend':
+          if (!room) return;
+          yes[myId] = true;
+          pub(roomTopic(), { t: 'extend', from: myId });
+          if (yes[peerId]) {
+            yes = {}; expired = false;
+            endsAt = Date.now() + DURATION;
+            emit('extended', { endsAt: endsAt, serverNow: Date.now(), duration: DURATION });
+          }
+          break;
+        default:
+          break;
+      }
+    },
+
+    online: onlineCount,
+    log: function () { return LOG.slice(-60); },
+    state: function () { return { me: myId, connected: !!(client && client.connected), room: room, peer: peerId, searching: searching, peers: Object.keys(seen).length, lastPub: !!lastPub }; }
+  };
+
+  window.GB_NET = NET;
+})();
+
+</script>
+<script>
+/* غرباء / Ghurabayn — client.
+ * One websocket for matchmaking; messages are sealed in the browser with
+ * ECDH P-256 + AES-GCM, so the server relays ciphertext only.
+ */
+(function () {
+  'use strict';
+
+  var I18N = {
+    ar: {
+      dir: 'rtl',
+      title: 'غرباء — غريب بيشبهك، شات واحد',
+      onlineWord: 'متصل',
+      h1a: 'اتنين غرباء.', h1b: 'بس بيتكلموا زيك.',
+      sub: 'اضغط ابدأ وتتكلم مع غريب واحد بس، بيشبهك في اللهجة. من غير حساب، من غير بروفايل، والرسائل مش بتتخزن أبدًا.',
+      dialectLabel: 'هتتكلم بأي لهجة؟',
+      d_eg: 'مصري', d_gulf: 'خليجي', d_lev: 'شامي',
+      cta: 'ابدأ الشات',
+      legal18: '+18 فقط. لما تبدأ الشات أنت موافق على',
+      terms: 'الشروط', privacy: 'سياسة الخصوصية', andWord: 'و',
+      f1: 'باللهجة، مش بالبلد', f2: 'الموقع بيبدأ السؤال', f3: '٥ دقايق، والاتنين بيقرروا يكمّلوا',
+      mockFrom: 'غريب مصري',
+      mockQ: 'آخر حاجة ضحكت من قلبك كانت إيه؟',
+      mockM1: 'مشهد في الشارع، واحد بيجري ورا توكتوك 😅',
+      mockM2: 'لا دا أنا شوفت نفس المنظر',
+      mockM3: 'مستحيل! إنت فين؟',
+      faqTitle: 'أسئلة',
+      q1: 'إيه غرباء؟', a1: 'موقع بتتكلم فيه مع غريب واحد بس، واحد لواحد، بلهجتك. تختار مصري أو خليجي أو شامي، ويوصلك بحد بيشبهك في الكلام، من أي مكان في العالم.',
+      q2: 'محتاج حساب؟', a2: 'لا. مفيش تسجيل، مفيش اسم، مفيش بروفايل، ومفيش إعدادات قبل الشات. تختار لهجتك وتضغط ابدأ.',
+      q3: 'مين بيبدأ الكلام؟', a3: 'الموقع. أول ما تتوصلوا الاتنين بتشوفوا نفس السؤال، فتبدأوا من حاجة تتكلموا فيها بدل «هاي» و«إنت منين».',
+      q4: 'الشات بيفضل مفتوح؟', a4: 'الشات بيقفل بعد ٥ دقايق. لو الاتنين عايزين يكمّلوا، بيضغطوا «نكمّل» ويبدأ الوقت من جديد. لو واحد بس، الشات بيخلص.',
+      q5: 'الشات بيتحفظ؟', a5: 'مفيش نسخة عندنا. الرسايل بتتشفر على جهازك وتتفك عند الطرف التاني بس، ومش بنحفظ منها حاجة. بس الرسايل بتمر على سيرفرات عامة مجانية مش بتاعتنا، فمتكتبش فيها تفاصيل شخصية.',
+      q6: 'لو حد وحش؟', a6: 'اضغط «حجب» في أول الشات. الشات بيتقفل، والشخص ده مش هيتطابق معاك تاني لحد ما تقفل الصفحة. الحجب على جهازك بس، ومفيش بلاغ بيروح لأي حد.',
+      q7: 'مين يقدر يستخدمه؟', a7: 'الكبار بس: لازم تكون ١٨ سنة أو أكبر.',
+      footNote: 'الرسايل بتمر بينكم على سيرفرات عامة، ومفيش نسخة منها عندنا.', support: 'الدعم',
+      encShort: 'مشفّر',
+      encLong: 'مشفّر من جهازك لجهاز الطرف التاني. مفيش نسخة عندنا، والرسايل بتمر على سيرفرات عامة مجانية، فمتبعتش تفاصيل شخصية.',
+      encOff: 'الشات شغّال من غير تشفير على اتصال غير آمن.',
+      waitTitle: function (d) { return 'بندور على حد بيتكلم ' + t['d_' + d] + '…'; },
+      waitSub: 'الطابور باللهجة بس، عشان أول كلمة تبقى مفهومة.',
+      cancel: 'إلغاء', changeDialect: 'غيّر اللهجة',
+      qLabel: 'سؤال البداية',
+      beKind: 'خليك لطيف، وبلاش تفاصيلك الشخصية.',
+      skip: 'بدّل', placeholder: 'رد على السؤال…',
+      you: 'أنت', stranger: 'غريب', unknownPlace: 'مكان غير معروف',
+      peerLeft: 'الغريب ساب الشات.', peerSkipped: 'الغريب بدّل وطلع من الشات.',
+      reported: 'تم الإبلاغ، مش هيظهرلك تاني.',
+      testBadge: 'نسخة تجريبية',
+      testNote: 'الموقع لسه تحت التجربة: مفيش إشراف ولا فريق دعم، ومفيش حسابات. لو حد ضايقك، اضغط الحجب وامشي.',
+      testNoteShort: 'نسخة تجريبية: مفيش إشراف هنا. لو حد ضايقك، اضغط الحجب في أول الشات.',
+      blockAria: 'حجب',
+      blockTitle: 'تحجب الشخص ده؟',
+      blockBody: 'الشات هيقفل، ومش هيتطابق معاك تاني لحد ما تقفل الصفحة. الحجب على جهازك بس، ومفيش بلاغ بيروح لأي حد. ده مش حظر دائم.',
+      blockYes: 'أيوه، احجبه', blockNo: 'لا، كمّل',
+      blocked: 'اتحجب. مش هيتطابق معاك تاني لحد ما تقفل الصفحة.',
+      filtered: 'شيلنا كلمة من الرسالة. خلينا نحترم بعض.',
+      shareBtn: 'ابعت اللينك لحد', shareWait: 'مفيش حد؟ ابعت اللينك لصاحبك',
+      shareTitle: 'غرباء',
+      shareLine: 'تعالى نجرّب غرباء: بتتكلم مع غريب واحد بس بلهجتك، من غير تسجيل.',
+      shareCopied: 'اللينك اتنسخ، ابعته لأي حد.',
+      reconnecting: 'الاتصال اتقطع، بنحاول تاني…',
+      noOneYet: 'مفيش حد موجود دلوقتي على اللهجة دي. سيب الصفحة مفتوحة، أو ارجع وغيّر اللهجة.',
+      widenedNote: 'مفيش حد باللهجة دي لحد دلوقتي، فبنوسّع الدايرة لأي لهجة عربية.',
+      widenedMatch: function (d) { return 'مفيش حد كان باللهجة بتاعتك، فوصّلناك بحد بيتكلم ' + d + '.'; },
+      offlineNote: 'مش قادرين نوصل بالسيرفر. اتأكد من النت، أو استنى شوية وجرب تاني.',
+      timeUpTitle: 'الوقت خلص.',
+      timeUpBody: 'لو عايزين تكمّلوا، لازم الاتنين تضغطوا «نكمّل». عندكم ٤٥ ثانية.',
+      keepGoing: 'نكمّل', waitingPeer: 'مستنيين الطرف التاني…',
+      peerWantsMore: 'الطرف التاني عايز يكمّل.',
+      finish: 'خلاص',
+      endedTitle: 'الشات خلص.',
+      endedBody: 'الوقت خلص والاتنين ما اختاروش يكمّلوا.',
+      endedLeft: 'الشات اتقفل.',
+      findAnother: 'دور على غريب تاني', backHome: 'ارجع للصفحة',
+      extendedNote: 'الاتنين اختاروا يكمّلوا. الوقت بدأ من جديد.',
+      leftNote: 'الشات اتقفل.'
+    },
+    en: {
+      dir: 'ltr',
+      title: 'Ghurabayn — a stranger who talks like you',
+      onlineWord: 'online',
+      h1a: 'Two strangers.', h1b: 'Who talk like you.',
+      sub: 'Press start and talk to one stranger who shares your dialect. No account, no profile, and your messages are never stored.',
+      dialectLabel: 'Which dialect?',
+      d_eg: 'Egyptian', d_gulf: 'Gulf', d_lev: 'Levantine',
+      cta: 'Start chatting',
+      legal18: '18+ only. By starting a chat you agree to the',
+      terms: 'Terms', privacy: 'Privacy Policy', andWord: 'and',
+      f1: 'By dialect, not by country', f2: 'The site asks the first question', f3: '5 minutes, then you both decide',
+      mockFrom: 'Egyptian stranger',
+      mockQ: 'What was the last thing that made you laugh out loud?',
+      mockM1: 'a guy chasing a tuk-tuk down the street 😅',
+      mockM2: "no way, I've seen that exact thing",
+      mockM3: 'no way! where are you?',
+      faqTitle: 'Questions',
+      q1: 'What is Ghurabayn?', a1: 'A site where you talk to one stranger at a time, in your own dialect. Pick Egyptian, Gulf or Levantine and get someone who talks like you, anywhere in the world.',
+      q2: 'Do I need an account?', a2: 'No. No sign-up, no name, no profile, and nothing to set up before the chat. Pick a dialect, press start.',
+      q3: 'Who starts the conversation?', a3: 'The site does. Both of you get the same question the moment you are matched, so it never opens with "hi, where are you from".',
+      q4: 'Does the chat stay open?', a4: 'It closes after 5 minutes. If you both press continue, the clock starts again. If only one of you does, it ends.',
+      q5: 'Are chats saved?', a5: 'We keep no copy. Messages are encrypted on your device and opened only on theirs. They do pass through free public relays we do not run, so please do not send personal details.',
+      q6: 'What if someone is rude?', a6: 'Press block at the top of the chat. The chat closes, and you will not be matched with them again until you close the page. The block lives on your device only, and no report goes to anyone.',
+      q7: 'Who can use it?', a7: 'Adults only: 18 or older.',
+      footNote: 'Messages pass between you over public relays, and we keep no copy.', support: 'Support',
+      encShort: 'encrypted',
+      encLong: 'Encrypted from your device to theirs. We keep no copy, and the messages pass through free public relays we do not run, so please do not send personal details.',
+      encOff: 'Running without encryption on an insecure connection.',
+      waitTitle: function (d) { return 'Looking for someone who speaks ' + t['d_' + d] + '…'; },
+      waitSub: 'The queue is per dialect, so the first word already makes sense.',
+      cancel: 'Cancel', changeDialect: 'Change dialect',
+      qLabel: 'Opening question',
+      beKind: 'Be kind, and keep personal details to yourself.',
+      skip: 'Skip', placeholder: 'Answer the question…',
+      you: 'You', stranger: 'Stranger', unknownPlace: 'somewhere',
+      peerLeft: 'The stranger left the chat.', peerSkipped: 'The stranger skipped to someone new.',
+      reported: 'Reported. You will not be matched with them again.',
+      testBadge: 'Test version',
+      testNote: 'Still a test: no moderation and no support team, and no accounts. If someone bothers you, block them and leave.',
+      testNoteShort: 'Test version: nothing here is moderated. If someone bothers you, press block at the top of the chat.',
+      blockAria: 'Block',
+      blockTitle: 'Block this person?',
+      blockBody: 'The chat closes and you will not be matched with them again until you close the page. The block lives on your device only, and no report goes to anyone. It is not a permanent ban.',
+      blockYes: 'Yes, block', blockNo: 'No, keep chatting',
+      blocked: 'Blocked. You will not be matched with them again until you close the page.',
+      filtered: 'We removed a word from that message. Let us keep it civil.',
+      shareBtn: 'Send the link to a friend', shareWait: 'Nobody here? Send the link to a friend',
+      shareTitle: 'Ghurabayn',
+      shareLine: 'Try Ghurabayn: talk to one stranger who shares your dialect, no sign-up.',
+      shareCopied: 'Link copied. Send it to anyone.',
+      reconnecting: 'Connection lost, reconnecting…',
+      noOneYet: 'Nobody is waiting on this dialect right now. Leave the page open, or go back and pick another.',
+      widenedNote: 'Nobody is on your dialect yet, so we widened the search to any Arabic dialect.',
+      widenedMatch: function (d) { return 'Nobody was on your dialect, so you are with someone who speaks ' + d + '.'; },
+      offlineNote: "Can't reach the server. Check your connection, or try again in a moment.", 
+      timeUpTitle: "Time's up.",
+      timeUpBody: 'To keep going you both have to press continue. You have 45 seconds.',
+      keepGoing: 'Keep going', waitingPeer: 'Waiting for them…',
+      peerWantsMore: 'They want to keep going.',
+      finish: 'Done',
+      endedTitle: 'The chat is over.',
+      endedBody: 'The time ran out and you did not both choose to continue.',
+      endedLeft: 'The chat closed.',
+      findAnother: 'Find another stranger', backHome: 'Back to the page',
+      extendedNote: 'You both chose to keep going. The clock restarted.',
+      leftNote: 'The chat closed.'
+    }
+  };
+
+  var lang = localStorage.getItem('gb.lang') || 'ar';
+  var dialect = localStorage.getItem('gb.dialect') || 'eg';
+  var t = I18N[lang];
+
+  function $(id) { return document.getElementById(id); }
+
+  var els = {
+    landing: $('landing'), chat: $('chat'), startBtn: $('startBtn'),
+    onlineCount: $('onlineCount'), langBtn: $('langBtn'),
+    waiting: $('waiting'), waitTitle: $('waitTitle'), thread: $('thread'),
+    messages: $('messages'), qText: $('qText'), encLine: $('encLine'), encBadge: $('encBadge'),
+    timer: $('timer'), typingRow: $('typingRow'), input: $('input'), sendBtn: $('sendBtn'),
+    composer: $('composer'), skipBtn: $('skipBtn'), blockBtn: $('blockBtn'),
+    shareBtn: $('shareBtn'), shareBtn2: $('shareBtn2'),
+    homeBtn: $('homeBtn'), cancelBtn: $('cancelBtn'), chatWho: $('chatWho'),
+    peerAvatar: $('peerAvatar'), peerName: $('peerName'), peerFlag: $('peerFlag'),
+    peerCountry: $('peerCountry'), prompts: $('prompts'), emptyHint: $('emptyHint'),
+    waitNote: $('waitNote'),
+    toast: $('toast'), overlay: $('overlay'), ovTitle: $('ovTitle'), ovBody: $('ovBody'),
+    ovPrimary: $('ovPrimary'), ovSecondary: $('ovSecondary'), dialects: $('dialects')
+  };
+
+  /* ---------- language + dialect ---------- */
+
+  function applyLang() {
+    t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+    document.title = t.title;
+    els.langBtn.textContent = lang === 'ar' ? 'EN' : 'ع';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (typeof t[key] === 'string') el.textContent = t[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-ph');
+      if (typeof t[key] === 'string') el.placeholder = t[key];
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (typeof t[key] === 'string') el.setAttribute('aria-label', t[key]);
+    });
+    renderOnline();
+    if (state.phase === 'queued') els.waitTitle.textContent = t.waitTitle(dialect);
+    if (state.matched) renderPeer();
+    if (state.overlay) renderOverlay();
+  }
+
+  els.langBtn.addEventListener('click', function () {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('gb.lang', lang);
+    applyLang();
+  });
+
+  function selectDialect(d) {
+    dialect = d;
+    localStorage.setItem('gb.dialect', d);
+    document.querySelectorAll('.chip').forEach(function (c) {
+      c.classList.toggle('is-on', c.getAttribute('data-dialect') === d);
+    });
+  }
+
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () { selectDialect(c.getAttribute('data-dialect')); });
+  });
+
+  /* ---------- helpers ---------- */
+
+  function flagImg(cc) {
+    if (!cc || cc === 'XX' || !/^[A-Za-z]{2}$/.test(cc)) return '';
+    return '<img class="flag" src="https://flagcdn.com/w40/' + cc.toLowerCase() +
+      '.png" alt="" loading="lazy" onerror="this.remove()">';
+  }
+
+  function countryName(cc) {
+    if (!cc || cc === 'XX') return null;
+    try { return new Intl.DisplayNames([lang], { type: 'region' }).of(cc) || null; }
+    catch (_) { return null; }
+  }
+
+  function whoLabel() {
+    var cc = state.peer && state.peer.country;
+    var name = countryName(cc) || t.unknownPlace;
+    var flag = flagImg(cc);
+    return (flag ? flag + ' ' : '') + name;
+  }
+
+  var NAMES = ['نور', 'سالم', 'ريم', 'يوسف', 'مريم', 'كريم', 'ليلى', 'عمر', 'هنا', 'زياد', 'سلمى', 'فارس'];
+  var PROMPTS = [
+    'اسأله عن أحلى حاجة حصلتله الأسبوع ده',
+    'قوله حاجة ضحكتك النهاردة',
+    'اسأله لو يسافر بكرة يروح فين',
+    'اسأله إيه أغرب أكل جربه'
+  ];
+
+  function hashStr(str) {
+    var h = 0;
+    for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 100000;
+    return h;
+  }
+
+  function renderPrompts() {
+    if (!els.prompts) return;
+    els.prompts.innerHTML = '';
+    var seed = hashStr((state.room || '') + 'p');
+    for (var i = 0; i < 3; i++) {
+      var text = PROMPTS[(seed + i) % PROMPTS.length];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'prompt';
+      b.textContent = text;
+      b.addEventListener('click', function () {
+        if (!state.matched) return;
+        els.input.value = this.textContent;
+        els.input.focus();
+      });
+      els.prompts.appendChild(b);
+    }
+  }
+
+  function renderPeer() {
+    var cc = (state.peer && state.peer.country) || '';
+    var name = NAMES[hashStr((state.room || '') + cc) % NAMES.length];
+    if (els.peerName) els.peerName.textContent = name;
+    if (els.peerAvatar) els.peerAvatar.textContent = name.charAt(0);
+    if (els.peerCountry) els.peerCountry.textContent = countryName(cc) || t.unknownPlace;
+    if (els.peerFlag) {
+      if (cc && cc !== 'XX') {
+        els.peerFlag.src = 'https://flagcdn.com/w40/' + cc.toLowerCase() + '.png';
+        els.peerFlag.hidden = false;
+      } else {
+        els.peerFlag.hidden = true;
+      }
+    }
+  }
+
+  function renderOnline() {
+    var n = state.online || 0;
+    els.onlineCount.textContent = n.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US');
+  }
+
+  var toastTimer = null;
+  function toast(text) {
+    els.toast.textContent = text;
+    els.toast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.add('hidden'); }, 3200);
+  }
+
+  var b64 = {
+    enc: function (buf) {
+      var bytes = new Uint8Array(buf), s = '';
+      for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return btoa(s);
+    },
+    dec: function (str) {
+      var s = atob(str), out = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+      return out;
+    }
+  };
+
+  /* ---------- word filter ----------
+   * Runs in the page: it cleans what this browser shows and sends. It is not
+   * moderation, and a modified client can get around it.
+   */
+  var GB_FILTER = (function () {
+    var AR_RAW = [
+      'كسمك', 'كسمه', 'كسمها', 'كسمكم', 'كس', 'كسك', 'كسه', 'كسها',
+      'طيز', 'طيزك', 'طيزه', 'طيزها', 'طيزكم',
+      'عرص', 'عرصك', 'عرصه', 'معرص',
+      'شرموط', 'شرموطه', 'شرموطك', 'شراميط',
+      'قحبه', 'قحب', 'قحاب',
+      'متناك', 'متناكه', 'نياك', 'نيك', 'نيكك',
+      'زبي', 'زبر', 'زبرك', 'زب', 'زبك',
+      'خرا', 'خره', 'خراء',
+      'عاهر', 'عاهره',
+      'لبوه', 'لبوة'
+    ];
+    var EN_RAW = [
+      'fuck', 'fucking', 'fucked', 'fucker', 'fuckers', 'motherfucker',
+      'shit', 'shitty', 'shitting',
+      'bitch', 'bitches', 'sonofabitch',
+      'cunt', 'cunts',
+      'asshole', 'assholes', 'dickhead', 'dickheads',
+      'dick', 'dicks',
+      'pussy', 'pussies',
+      'bastard', 'bastards',
+      'slut', 'sluts', 'whore', 'whores',
+      'nigger', 'niggers', 'nigga', 'niggas',
+      'faggot', 'faggots',
+      'retard', 'retarded'
+    ];
+
+    var SUFFIX = { 'ه': 1, 'ها': 1, 'ك': 1, 'كم': 1, 'كي': 1, 'ي': 1, 'نا': 1, 'ين': 1, 'ات': 1, 'ء': 1 };
+    var PREFIX_CH = { 'و': 1, 'ف': 1, 'ب': 1, 'ل': 1, 'ك': 1, 'ا': 1, 'ي': 1 };
+    var LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b', '@': 'a', '$': 's', '!': 'i', '|': 'l' };
+
+    function isLetter(ch) {
+      if (!ch) return false;
+      var c = ch.charCodeAt(0);
+      return (c >= 0x0621 && c <= 0x064A) || (c >= 0x61 && c <= 0x7a);
+    }
+
+    function normChar(ch) {
+      var c = ch.charCodeAt(0);
+      if (c === 0x0640) return '';
+      if (c >= 0x064B && c <= 0x0652) return '';
+      if (c === 0x0670) return '';
+      if (c === 0x0622 || c === 0x0623 || c === 0x0625 || c === 0x0671) return 'ا';
+      if (c === 0x0649 || c === 0x0626) return 'ي';
+      if (c === 0x0624) return 'و';
+      if (c === 0x0629) return 'ه';
+      var low = ch.toLowerCase();
+      if (low.length === 1 && LEET[low]) return LEET[low];
+      return low;
+    }
+
+    /* one normalised string with a map back to the original characters, plus a
+       copy with runs of the same letter squeezed (شرموووووط -> شرموط) */
+    function build(text) {
+      var flat = '', fmap = [], i, k, n;
+      for (i = 0; i < text.length; i++) {
+        n = normChar(text.charAt(i));
+        if (!n) continue;
+        for (k = 0; k < n.length; k++) { flat += n.charAt(k); fmap.push(i); }
+      }
+      var col = '', cs = [], ce = [];
+      for (i = 0; i < flat.length; i++) {
+        var ch = flat.charAt(i);
+        if (col && ch !== ' ' && col.charAt(col.length - 1) === ch) {
+          ce[ce.length - 1] = fmap[i];
+        } else {
+          col += ch; cs.push(fmap[i]); ce.push(fmap[i]);
+        }
+      }
+      return { col: col, cs: cs, ce: ce };
+    }
+
+    /* the same text with every gap removed, for "ك س م ك" */
+    function squash(text) {
+      var s = '', smap = [], i, n;
+      for (i = 0; i < text.length; i++) {
+        n = normChar(text.charAt(i));
+        if (!n) continue;
+        for (var k = 0; k < n.length; k++) {
+          if (isLetter(n.charAt(k))) { s += n.charAt(k); smap.push(i); }
+        }
+      }
+      return { s: s, map: smap };
+    }
+
+    function normWord(w) {
+      var b = build(w);
+      return b.col;
+    }
+
+    var AR = [], EN = [], SQ = [];
+    AR_RAW.forEach(function (w) {
+      var n = normWord(w);
+      if (!n) return;
+      AR.push(n);
+      if (n.length >= 4) SQ.push(n);
+    });
+    EN_RAW.forEach(function (w) {
+      var n = normWord(w);
+      if (!n) return;
+      EN.push(n);
+      if (n.length >= 4) SQ.push(n);
+    });
+
+    function addHit(hits, a, b) {
+      if (a > b) return;
+      hits.push([a, b]);
+    }
+
+    function scanWords(b, words, hits) {
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i], from = 0, p;
+        while ((p = b.col.indexOf(w, from)) !== -1) {
+          from = p + 1;
+          var before = p > 0 ? b.col.charAt(p - 1) : '';
+          var after = b.col.charAt(p + w.length);
+          if (isLetter(before)) {
+            var before2 = p > 1 ? b.col.charAt(p - 2) : '';
+            if (!(PREFIX_CH[before] && !isLetter(before2))) continue;
+          }
+          if (isLetter(after)) {
+            var end = p + w.length;
+            while (end < b.col.length && isLetter(b.col.charAt(end))) end++;
+            if (!SUFFIX[b.col.slice(p + w.length, end)]) continue;
+          }
+          addHit(hits, b.cs[p], b.ce[p + w.length - 1]);
+        }
+      }
+    }
+
+    function scanSquashed(text, hits) {
+      var q = squash(text);
+      for (var i = 0; i < SQ.length; i++) {
+        var w = SQ[i], from = 0, p;
+        while ((p = q.s.indexOf(w, from)) !== -1) {
+          from = p + 1;
+          var a = q.map[p], b = q.map[p + w.length - 1];
+          var gap = b - a + 1 - w.length;
+          // only for letters split by a space or punctuation, never a solid word
+          if (gap < 1 || gap > 4) continue;
+          addHit(hits, a, b);
+        }
+      }
+    }
+
+    function check(text) {
+      var src = String(text == null ? '' : text);
+      var b = build(src);
+      var hits = [];
+      scanWords(b, AR, hits);
+      scanWords(b, EN, hits);
+      scanSquashed(src, hits);
+      if (!hits.length) return { text: src, hits: 0 };
+      hits.sort(function (x, y) { return x[0] - y[0]; });
+      var out = src.split(''), last = -1;
+      for (var i = 0; i < hits.length; i++) {
+        for (var j = hits[i][0]; j <= hits[i][1]; j++) {
+          if (j > last && out[j] && out[j] !== ' ' && out[j] !== '\n') { out[j] = '*'; last = j; }
+        }
+      }
+      return { text: out.join(''), hits: hits.length };
+    }
+
+    return { check: check, ar: AR, en: EN };
+  })();
+
+  function filterText(s) { return GB_FILTER.check(s); }
+
+  /* ---------- crypto ---------- */
+
+  var cs = { key: null, pair: null, myPub: null, peerPub: null, room: null };
+
+  async function cryptoInit() {
+    cs.key = null; cs.pair = null; cs.myPub = null; cs.peerPub = null;
+    if (!window.crypto || !window.crypto.subtle) return null;
+    var pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits', 'deriveKey']);
+    cs.pair = pair;
+    cs.myPub = b64.enc(await crypto.subtle.exportKey('raw', pair.publicKey));
+    return cs.myPub;
+  }
+
+  async function cryptoDerive(peerPubB64) {
+    if (!peerPubB64) return null;
+    if (!cs.pair) return null;
+    var peerKey = await crypto.subtle.importKey(
+      'raw', b64.dec(peerPubB64), { name: 'ECDH', namedCurve: 'P-256' }, false, []
+    );
+    var bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: peerKey }, cs.pair.privateKey, 256);
+    var hkdf = await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+    cs.key = await crypto.subtle.deriveKey(
+      {
+        name: 'HKDF', hash: 'SHA-256',
+        salt: new TextEncoder().encode('ghurabayn:' + (cs.room || '')),
+        info: new TextEncoder().encode('ghurabayn-v1')
+      },
+      hkdf, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+    );
+    return cs.key;
+  }
+
+  async function waitForKey(ms) {
+    var started = Date.now();
+    while (!cs.key && Date.now() - started < ms) {
+      await new Promise(function (r) { setTimeout(r, 60); });
+    }
+    return cs.key;
+  }
+
+  async function seal(text) {
+    if (!cs.key) await waitForKey(1500);
+    if (!cs.key) return { text: text, enc: false };
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, cs.key, new TextEncoder().encode(text));
+    return { iv: b64.enc(iv), ct: b64.enc(ct), enc: true };
+  }
+
+  async function unseal(payload) {
+    if (!payload.enc) return payload.text || '';
+    if (!cs.key) return null;
+    try {
+      var pt = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64.dec(payload.iv) }, cs.key, b64.dec(payload.ct)
+      );
+      return new TextDecoder().decode(pt);
+    } catch (_) { return null; }
+  }
+
+  /* ---------- state ---------- */
+
+  var state = {
+    ws: null, myId: null, online: 0,
+    phase: 'landing',       // landing | queued | matched | ended
+    matched: false, peer: null,
+    endsAt: 0, skew: 0, ticker: null,
+    typingTimer: null, peerTypingTimer: null, retry: 0,
+    offline: false, waitTimer: null,
+    overlay: null           // {kind:'timeup'|'ended'|'left', ...}
+  };
+
+  /* ---------- ui ---------- */
+
+  function showLanding() {
+    state.phase = 'landing';
+    stopTicker();
+    hideOverlay();
+    els.chat.classList.add('hidden');
+    els.landing.classList.remove('hidden');
+  }
+
+  function showWaiting() {
+    state.matched = false;
+    state.phase = 'queued';
+    hideOverlay();
+    els.chat.classList.remove('hidden');
+    els.landing.classList.add('hidden');
+    els.waiting.classList.remove('hidden');
+    els.thread.classList.add('hidden');
+    els.composer.classList.add('hidden');
+    els.encBadge.classList.add('hidden');
+    els.timer.classList.add('hidden');
+    els.peerName.textContent = '';
+    if (els.peerAvatar) els.peerAvatar.textContent = '؟';
+    if (els.peerCountry) els.peerCountry.textContent = '';
+    if (els.peerFlag) els.peerFlag.hidden = true;
+    els.waitTitle.textContent = t.waitTitle(dialect);
+    clearTimeout(state.waitTimer);
+    if (els.waitNote) els.waitNote.classList.add('hidden');
+    state.waitTimer = setTimeout(function () {
+      if (state.phase !== 'queued') return;
+      if (els.waitNote) {
+        els.waitNote.textContent = state.offline ? t.offlineNote : t.noOneYet;
+        els.waitNote.classList.remove('hidden');
+      }
+    }, state.offline ? 4000 : 18000);
+    stopTicker();
+  }
+
+  function showThread() {
+    els.chat.classList.remove('hidden');
+    els.landing.classList.add('hidden');
+    els.waiting.classList.add('hidden');
+    els.thread.classList.remove('hidden');
+    els.composer.classList.remove('hidden');
+    els.encBadge.classList.remove('hidden');
+    els.input.disabled = false;
+    els.sendBtn.disabled = false;
+    els.input.focus();
+  }
+
+  function clearMessages() { els.messages.innerHTML = ''; els.typingRow.classList.add('hidden'); }
+
+  function addBubble(text, mine, note) {
+    var li = document.createElement('li');
+    if (mine) li.className = 'me';
+    if (note) li.className = 'note';
+    var span = document.createElement('span');
+    span.className = 'txt';
+    span.setAttribute('dir', 'auto');
+    span.textContent = text;
+    li.appendChild(span);
+    els.messages.appendChild(li);
+    if (els.emptyHint && !note) els.emptyHint.classList.add('hidden');
+    scrollDown();
+  }
+
+  function sysNote(text) { addBubble(text, false, true); }
+
+  function scrollDown() {
+    var main = document.querySelector('.chat-main');
+    if (main) main.scrollTop = main.scrollHeight;
+  }
+
+  /* ---------- timer ---------- */
+
+  function startTicker() {
+    stopTicker();
+    state.ticker = setInterval(function () {
+      var left = state.endsAt - (Date.now() + state.skew);
+      if (left < 0) left = 0;
+      var m = Math.floor(left / 60000);
+      var s = Math.floor((left % 60000) / 1000);
+      els.timer.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+      els.timer.classList.toggle('low', left <= 30000);
+      if (left <= 0) stopTicker();
+    }, 400);
+  }
+
+  function stopTicker() { clearInterval(state.ticker); state.ticker = null; }
+
+  /* ---------- overlay ---------- */
+
+  function showOverlay(cfg) {
+    state.overlay = cfg;
+    els.overlay.classList.remove('hidden');
+    renderOverlay();
+  }
+
+  function renderOverlay() {
+    var c = state.overlay;
+    if (!c) return;
+    els.ovTitle.textContent = c.title;
+    els.ovBody.textContent = c.body || '';
+    els.ovPrimary.textContent = c.primaryLabel;
+    els.ovPrimary.disabled = !!c.primaryDisabled;
+    els.ovSecondary.textContent = c.secondaryLabel || '';
+    els.ovSecondary.classList.toggle('hidden', !c.secondaryLabel);
+    els.ovPrimary.onclick = c.onPrimary || null;
+    els.ovSecondary.onclick = c.onSecondary || null;
+  }
+
+  function hideOverlay() { state.overlay = null; els.overlay.classList.add('hidden'); }
+
+  function timeUpOverlay(asked) {
+    showOverlay({
+      kind: 'timeup',
+      title: t.timeUpTitle,
+      body: asked ? t.waitingPeer : (state.peerAsked ? t.peerWantsMore : t.timeUpBody),
+      primaryLabel: asked ? t.waitingPeer : t.keepGoing,
+      primaryDisabled: asked,
+      secondaryLabel: t.finish,
+      onPrimary: function () {
+        if (state.asked) return;
+        state.asked = true;
+        send({ t: 'extend' });
+        timeUpOverlay(true);
+      },
+      onSecondary: function () {
+        send({ t: 'leave' });
+        state.matched = false;
+        clearMessages();
+        showLanding();
+      }
+    });
+  }
+
+  function endedOverlay(reason) {
+    state.matched = false;
+    stopTicker();
+    els.input.disabled = true;
+    els.sendBtn.disabled = true;
+    showOverlay({
+      kind: 'ended',
+      title: t.endedTitle,
+      body: reason === 'timeout' ? t.endedBody : t.endedLeft,
+      primaryLabel: t.findAnother,
+      secondaryLabel: t.backHome,
+      onPrimary: function () {
+        hideOverlay();
+        clearMessages();
+        showWaiting();
+        send({ t: 'start', dialect: dialect });
+      },
+      onSecondary: function () { send({ t: 'leave' }); showLanding(); }
+    });
+  }
+
+  /* ---------- share ---------- */
+
+  function siteLink() {
+    var u = location.origin + location.pathname;
+    return u.replace(/index\.html$/, '');
+  }
+
+  function legacyCopy(link) {
+    var ta = document.createElement('textarea');
+    ta.value = link;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) toast(t.shareCopied);
+    else window.prompt(t.shareCopied, link);
+  }
+
+  function copyLink(link) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function () { toast(t.shareCopied); }, function () { legacyCopy(link); });
+      return;
+    }
+    legacyCopy(link);
+  }
+
+  function shareSite() {
+    var link = siteLink();
+    if (navigator.share) {
+      navigator.share({ title: t.shareTitle, text: t.shareLine, url: link }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;    // they closed the share sheet
+        copyLink(link);
+      });
+      return;
+    }
+    copyLink(link);
+  }
+
+  /* ---------- socket ---------- */
+
+  function send(obj) {
+    if (window.GB_NET) window.GB_NET.send(obj);
+  }
+
+  async function handle(msg) {
+    switch (msg.t) {
+      case 'welcome':
+        state.myId = msg.id;
+        state.online = msg.online || 0;
+        renderOnline();
+        break;
+
+      case 'online':
+        state.online = msg.online || 0;
+        renderOnline();
+        break;
+
+      case 'queued':
+        showWaiting();
+        break;
+
+      case 'widened':
+        if (els.waitNote) {
+          els.waitNote.textContent = t.widenedNote;
+          els.waitNote.classList.remove('hidden');
+        }
+        break;
+
+      case 'netstatus':
+        state.offline = !msg.connected;
+        if (state.offline) {
+          toast(t.offlineNote);
+          if (state.phase === 'queued' && els.waitNote) {
+            els.waitNote.textContent = t.offlineNote;
+            els.waitNote.classList.remove('hidden');
+          }
+        }
+        break;
+
+      case 'matched': {
+        state.matched = true;
+        state.phase = 'matched';
+        state.peer = msg.peer || {};
+        state.asked = false;
+        state.peerAsked = false;
+        state.endsAt = msg.endsAt;
+        state.skew = (msg.serverNow || Date.now()) - Date.now();
+        cs.room = msg.room;
+        hideOverlay();
+        clearMessages();
+        showThread();
+        state.room = msg.room;
+        renderPeer();
+        renderPrompts();
+        sysNote(t.testNoteShort);
+        els.qText.textContent = msg.question || '';
+        if (msg.peer && msg.peer.dialect && msg.peer.dialect !== dialect) {
+          sysNote(t.widenedMatch(t['d_' + msg.peer.dialect] || msg.peer.dialect));
+        }
+        if (els.emptyHint) els.emptyHint.classList.remove('hidden');
+        els.timer.classList.remove('hidden');
+        startTicker();
+        var myPub = null;
+        try { myPub = await cryptoInit(); } catch (_) { myPub = null; }
+        if (myPub) {
+          els.encLine.textContent = t.encLong;
+          els.encBadge.textContent = t.encShort;
+          send({ t: 'pub', key: myPub });
+          if (cs.peerPub) {
+            try { await cryptoDerive(cs.peerPub); } catch (_) { cs.key = null; }
+          }
+        } else {
+          els.encLine.textContent = t.encOff;
+          els.encBadge.textContent = '—';
+        }
+        break;
+      }
+
+      case 'pub':
+        if (msg.key && msg.key !== cs.myPub) {
+          cs.peerPub = msg.key;
+          try { await cryptoDerive(msg.key); } catch (_) { cs.key = null; }
+        }
+        break;
+
+      case 'msg': {
+        var text = await unseal(msg);
+        if (text === null) break;
+        addBubble(filterText(text).text, false);
+        els.typingRow.classList.add('hidden');
+        break;
+      }
+
+      case 'typing':
+        if (msg.on) {
+          els.typingRow.classList.remove('hidden');
+          scrollDown();
+          clearTimeout(state.peerTypingTimer);
+          state.peerTypingTimer = setTimeout(function () {
+            els.typingRow.classList.add('hidden');
+          }, 4000);
+        } else {
+          els.typingRow.classList.add('hidden');
+        }
+        break;
+
+      case 'timeup':
+        state.asked = false;
+        state.peerAsked = false;
+        els.input.disabled = true;
+        els.sendBtn.disabled = true;
+        timeUpOverlay(false);
+        break;
+
+      case 'extend_ask':
+        state.peerAsked = true;
+        if (state.overlay && state.overlay.kind === 'timeup' && !state.asked) timeUpOverlay(false);
+        break;
+
+      case 'extended':
+        state.asked = false;
+        state.peerAsked = false;
+        state.endsAt = msg.endsAt;
+        state.skew = (msg.serverNow || Date.now()) - Date.now();
+        hideOverlay();
+        els.input.disabled = false;
+        els.sendBtn.disabled = false;
+        sysNote(t.extendedNote);
+        startTicker();
+        break;
+
+      case 'peer_left':
+        if (msg.reason === 'blocked') break;
+        state.matched = false;
+        stopTicker();
+        els.input.disabled = true;
+        els.sendBtn.disabled = true;
+        sysNote(msg.reason === 'skipped' ? t.peerSkipped : t.peerLeft);
+        showOverlay({
+          kind: 'left',
+          title: t.endedTitle,
+          body: msg.reason === 'skipped' ? t.peerSkipped : t.peerLeft,
+          primaryLabel: t.findAnother,
+          secondaryLabel: t.backHome,
+          onPrimary: function () {
+            hideOverlay(); clearMessages(); showWaiting();
+            send({ t: 'start', dialect: dialect });
+          },
+          onSecondary: function () { send({ t: 'leave' }); showLanding(); }
+        });
+        break;
+
+      case 'ended':
+        endedOverlay(msg.reason);
+        break;
+
+      case 'reported':
+        toast(t.reported);
+        break;
+
+      case 'blocked':
+        state.matched = false;
+        stopTicker();
+        hideOverlay();
+        clearMessages();
+        toast(t.blocked);
+        showWaiting();
+        send({ t: 'start', dialect: dialect });
+        break;
+
+      case 'idle':
+        showLanding();
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  /* ---------- actions ---------- */
+
+  els.startBtn.addEventListener('click', function () {
+    state.asked = false;
+    state.peerAsked = false;
+    showWaiting();
+    send({ t: 'start', dialect: dialect });
+  });
+
+  els.skipBtn.addEventListener('click', function () {
+    clearMessages();
+    state.matched = false;
+    showWaiting();
+    send({ t: 'skip' });
+  });
+
+  els.cancelBtn.addEventListener('click', function () {
+    send({ t: 'leave' });
+    showLanding();
+  });
+
+  els.homeBtn.addEventListener('click', function () {
+    send({ t: 'leave' });
+    state.matched = false;
+    clearMessages();
+    showLanding();
+  });
+
+  els.blockBtn.addEventListener('click', function () {
+    if (!state.matched) return;
+    showOverlay({
+      kind: 'block',
+      title: t.blockTitle,
+      body: t.blockBody,
+      primaryLabel: t.blockYes,
+      secondaryLabel: t.blockNo,
+      onPrimary: function () { hideOverlay(); send({ t: 'block' }); },
+      onSecondary: function () { hideOverlay(); }
+    });
+  });
+
+  [els.shareBtn, els.shareBtn2].forEach(function (b) {
+    if (b) b.addEventListener('click', shareSite);
+  });
+
+  els.composer.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var text = els.input.value.trim();
+    if (!text || !state.matched) return;
+    els.input.value = '';
+    var clean = filterText(text);
+    if (clean.hits) toast(t.filtered);
+    addBubble(clean.text, true);
+    var payload = await seal(clean.text);
+    send(Object.assign({ t: 'msg' }, payload));
+    send({ t: 'typing', on: false });
+  });
+
+  els.input.addEventListener('input', function () {
+    if (!state.matched) return;
+    clearTimeout(state.typingTimer);
+    send({ t: 'typing', on: true });
+    state.typingTimer = setTimeout(function () { send({ t: 'typing', on: false }); }, 1800);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !els.chat.classList.contains('hidden')) {
+      e.preventDefault();
+      els.skipBtn.click();
+    }
+  });
+
+  /* ---------- boot ---------- */
+
+  selectDialect(dialect);
+  applyLang();
+  fetch('/api/online')
+    .then(function (r) { return r.json(); })
+    .then(function (d) { state.online = d.online || 0; renderOnline(); })
+    .catch(function () {});
+  window.GB_NET.init({ onEvent: handle });
+})();
+
+</script>
+</body>
+</html>
