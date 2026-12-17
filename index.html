@@ -400,6 +400,16 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
 .msg-input:focus{border-color:var(--terra)}
 .skip-btn{border-color:#E8D9C5;color:#7A6552;background:#FFFCF8}
 .overlay{position:absolute;border-radius:26px;background:rgba(250,241,230,.92)}
+/* ---------- test notice ---------- */
+.test-note{
+  display:flex;gap:9px;align-items:flex-start;
+  background:#FFF6E9;border:1px solid #F2DDC0;color:#7A5334;
+  border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;margin:0 0 22px;
+}
+.test-note b{font-weight:700;white-space:nowrap}
+.test-note span{min-width:0}
+.flag[hidden]{display:none}   /* the old peer's flag used to stay on the waiting screen */
+
 @media (max-width:900px){
   .chat-view{padding:0}
   .room{max-height:100vh;height:100vh;border-radius:0;border:0}
@@ -458,6 +468,7 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
         <span data-i18n="legal18">+18 فقط. لما تبدأ الشات أنت موافق على</span>
         <a href="#terms" data-i18n="terms">الشروط</a> <span data-i18n="andWord">و</span> <a href="#privacy" data-i18n="privacy">سياسة الخصوصية</a>.
       </p>
+      <p class="test-note"><b data-i18n="testBadge">نسخة تجريبية</b> <span data-i18n="testNote">الموقع لسه تحت التجربة: مفيش إشراف ولا فريق دعم، ومفيش حسابات. لو حد ضايقك، اضغط الحجب وامشي.</span></p>
       <ul class="features">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="f1">باللهجة، مش بالبلد</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 1 6 6c0 3-2 4-2 6H8c0-2-2-3-2-6a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 19h6M10 22h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="f2">الموقع بيبدأ السؤال</span></li>
@@ -526,8 +537,8 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
       <div class="room-tools">
         <span class="timer hidden" id="timer">5:00</span>
         <span class="chat-badge" id="encBadge" data-i18n="encShort">مشفّر</span>
-        <button class="icon-btn" id="reportBtn" type="button" aria-label="إبلاغ">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4.5L18 13H6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        <button class="icon-btn" id="blockBtn" type="button" aria-label="حجب" data-i18n-aria="blockAria">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M6.2 17.8l11.6-11.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
         </button>
       </div>
     </header>
@@ -776,7 +787,22 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
         return;
       }
       if (m.t === 'pair' && m.a !== m.b && m.b === myId && searching && !room) {
+        if (blocked[m.a]) {                          // they cannot pull us back in
+          pub(topic, { t: 'pair_no', from: myId, b: m.a, room: m.room });
+          return;
+        }
         enterRoom(m.room, m.a, m.question, m.ccA, m.dA);
+        return;
+      }
+      if (m.t === 'pair_no' && m.b === myId && room && m.room === room) {
+        // the other side will not take the pairing: back to the queue, quietly
+        leaveRoom();
+        searching = true;
+        widened = false;
+        widenAt = Date.now() + WIDEN_MS;
+        client.subscribe(lobbyTopic());
+        startPresence();
+        emit('queued', { dialect: dialect, waiting: onlineCount() });
         return;
       }
       return;
@@ -900,6 +926,11 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
           emit('reported', {});
           NET.send({ t: 'start', dialect: dialect });
           break;
+        case 'block':
+          if (peerId) blocked[peerId] = true;
+          leaveRoom('blocked');
+          emit('blocked', {});
+          break;
         case 'msg':
           pub(roomTopic(), { t: 'msg', from: myId, iv: o.iv, ct: o.ct, enc: o.enc, text: o.text });
           break;
@@ -966,7 +997,7 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
       q3: 'مين بيبدأ الكلام؟', a3: 'الموقع. أول ما تتوصلوا الاتنين بتشوفوا نفس السؤال، فتبدأوا من حاجة تتكلموا فيها بدل «هاي» و«إنت منين».',
       q4: 'الشات بيفضل مفتوح؟', a4: 'الشات بيقفل بعد ٥ دقايق. لو الاتنين عايزين يكمّلوا، بيضغطوا «نكمّل» ويبدأ الوقت من جديد. لو واحد بس، الشات بيخلص.',
       q5: 'الشات بيتحفظ؟', a5: 'مفيش نسخة عندنا. الرسايل بتتشفر على جهازك وتتفك عند الطرف التاني بس، ومش بنحفظ منها حاجة. بس الرسايل بتمر على سيرفرات عامة مجانية مش بتاعتنا، فمتكتبش فيها تفاصيل شخصية.',
-      q6: 'لو حد وحش؟', a6: 'اضغط بدّل وامشي، أو اضغط الإبلاغ. اللي تبلّغ عنه مش هيتطابق معاك تاني.',
+      q6: 'لو حد وحش؟', a6: 'اضغط «حجب» في أول الشات. الشات بيتقفل، والشخص ده مش هيتطابق معاك تاني لحد ما تقفل الصفحة. الحجب على جهازك بس، ومفيش بلاغ بيروح لأي حد.',
       q7: 'مين يقدر يستخدمه؟', a7: 'الكبار بس: لازم تكون ١٨ سنة أو أكبر.',
       footNote: 'الرسايل بتمر بينكم على سيرفرات عامة، ومفيش نسخة منها عندنا.', support: 'الدعم',
       encShort: 'مشفّر',
@@ -981,6 +1012,15 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
       you: 'أنت', stranger: 'غريب', unknownPlace: 'مكان غير معروف',
       peerLeft: 'الغريب ساب الشات.', peerSkipped: 'الغريب بدّل وطلع من الشات.',
       reported: 'تم الإبلاغ، مش هيظهرلك تاني.',
+      testBadge: 'نسخة تجريبية',
+      testNote: 'الموقع لسه تحت التجربة: مفيش إشراف ولا فريق دعم، ومفيش حسابات. لو حد ضايقك، اضغط الحجب وامشي.',
+      testNoteShort: 'نسخة تجريبية: مفيش إشراف هنا. لو حد ضايقك، اضغط الحجب في أول الشات.',
+      blockAria: 'حجب',
+      blockTitle: 'تحجب الشخص ده؟',
+      blockBody: 'الشات هيقفل، ومش هيتطابق معاك تاني لحد ما تقفل الصفحة. الحجب على جهازك بس، ومفيش بلاغ بيروح لأي حد. ده مش حظر دائم.',
+      blockYes: 'أيوه، احجبه', blockNo: 'لا، كمّل',
+      blocked: 'اتحجب. مش هيتطابق معاك تاني لحد ما تقفل الصفحة.',
+      filtered: 'شيلنا كلمة من الرسالة. خلينا نحترم بعض.',
       reconnecting: 'الاتصال اتقطع، بنحاول تاني…',
       noOneYet: 'مفيش حد موجود دلوقتي على اللهجة دي. سيب الصفحة مفتوحة، أو ارجع وغيّر اللهجة.',
       widenedNote: 'مفيش حد باللهجة دي لحد دلوقتي، فبنوسّع الدايرة لأي لهجة عربية.',
@@ -1021,7 +1061,7 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
       q3: 'Who starts the conversation?', a3: 'The site does. Both of you get the same question the moment you are matched, so it never opens with "hi, where are you from".',
       q4: 'Does the chat stay open?', a4: 'It closes after 5 minutes. If you both press continue, the clock starts again. If only one of you does, it ends.',
       q5: 'Are chats saved?', a5: 'We keep no copy. Messages are encrypted on your device and opened only on theirs. They do pass through free public relays we do not run, so please do not send personal details.',
-      q6: 'What if someone is rude?', a6: 'Press Skip to move on, or the flag to report them. You will not be matched with someone you reported again.',
+      q6: 'What if someone is rude?', a6: 'Press block at the top of the chat. The chat closes, and you will not be matched with them again until you close the page. The block lives on your device only, and no report goes to anyone.',
       q7: 'Who can use it?', a7: 'Adults only: 18 or older.',
       footNote: 'Messages pass between you over public relays, and we keep no copy.', support: 'Support',
       encShort: 'encrypted',
@@ -1036,6 +1076,15 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
       you: 'You', stranger: 'Stranger', unknownPlace: 'somewhere',
       peerLeft: 'The stranger left the chat.', peerSkipped: 'The stranger skipped to someone new.',
       reported: 'Reported. You will not be matched with them again.',
+      testBadge: 'Test version',
+      testNote: 'Still a test: no moderation and no support team, and no accounts. If someone bothers you, block them and leave.',
+      testNoteShort: 'Test version: nothing here is moderated. If someone bothers you, press block at the top of the chat.',
+      blockAria: 'Block',
+      blockTitle: 'Block this person?',
+      blockBody: 'The chat closes and you will not be matched with them again until you close the page. The block lives on your device only, and no report goes to anyone. It is not a permanent ban.',
+      blockYes: 'Yes, block', blockNo: 'No, keep chatting',
+      blocked: 'Blocked. You will not be matched with them again until you close the page.',
+      filtered: 'We removed a word from that message. Let us keep it civil.',
       reconnecting: 'Connection lost, reconnecting…',
       noOneYet: 'Nobody is waiting on this dialect right now. Leave the page open, or go back and pick another.',
       widenedNote: 'Nobody is on your dialect yet, so we widened the search to any Arabic dialect.',
@@ -1067,7 +1116,7 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
     waiting: $('waiting'), waitTitle: $('waitTitle'), thread: $('thread'),
     messages: $('messages'), qText: $('qText'), encLine: $('encLine'), encBadge: $('encBadge'),
     timer: $('timer'), typingRow: $('typingRow'), input: $('input'), sendBtn: $('sendBtn'),
-    composer: $('composer'), skipBtn: $('skipBtn'), reportBtn: $('reportBtn'),
+    composer: $('composer'), skipBtn: $('skipBtn'), blockBtn: $('blockBtn'),
     homeBtn: $('homeBtn'), cancelBtn: $('cancelBtn'), chatWho: $('chatWho'),
     peerAvatar: $('peerAvatar'), peerName: $('peerName'), peerFlag: $('peerFlag'),
     peerCountry: $('peerCountry'), prompts: $('prompts'), emptyHint: $('emptyHint'),
@@ -1091,6 +1140,10 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-ph');
       if (typeof t[key] === 'string') el.placeholder = t[key];
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (typeof t[key] === 'string') el.setAttribute('aria-label', t[key]);
     });
     renderOnline();
     if (state.phase === 'queued') els.waitTitle.textContent = t.waitTitle(dialect);
@@ -1211,6 +1264,179 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
       return out;
     }
   };
+
+  /* ---------- word filter ----------
+   * Runs in the page: it cleans what this browser shows and sends. It is not
+   * moderation, and a modified client can get around it.
+   */
+  var GB_FILTER = (function () {
+    var AR_RAW = [
+      'كسمك', 'كسمه', 'كسمها', 'كسمكم', 'كس', 'كسك', 'كسه', 'كسها',
+      'طيز', 'طيزك', 'طيزه', 'طيزها', 'طيزكم',
+      'عرص', 'عرصك', 'عرصه', 'معرص',
+      'شرموط', 'شرموطه', 'شرموطك', 'شراميط',
+      'قحبه', 'قحب', 'قحاب',
+      'متناك', 'متناكه', 'نياك', 'نيك', 'نيكك',
+      'زبي', 'زبر', 'زبرك', 'زب', 'زبك',
+      'خرا', 'خره', 'خراء',
+      'عاهر', 'عاهره',
+      'لبوه', 'لبوة'
+    ];
+    var EN_RAW = [
+      'fuck', 'fucking', 'fucked', 'fucker', 'fuckers', 'motherfucker',
+      'shit', 'shitty', 'shitting',
+      'bitch', 'bitches', 'sonofabitch',
+      'cunt', 'cunts',
+      'asshole', 'assholes', 'dickhead', 'dickheads',
+      'dick', 'dicks',
+      'pussy', 'pussies',
+      'bastard', 'bastards',
+      'slut', 'sluts', 'whore', 'whores',
+      'nigger', 'niggers', 'nigga', 'niggas',
+      'faggot', 'faggots',
+      'retard', 'retarded'
+    ];
+
+    var SUFFIX = { 'ه': 1, 'ها': 1, 'ك': 1, 'كم': 1, 'كي': 1, 'ي': 1, 'نا': 1, 'ين': 1, 'ات': 1, 'ء': 1 };
+    var PREFIX_CH = { 'و': 1, 'ف': 1, 'ب': 1, 'ل': 1, 'ك': 1, 'ا': 1, 'ي': 1 };
+    var LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b', '@': 'a', '$': 's', '!': 'i', '|': 'l' };
+
+    function isLetter(ch) {
+      if (!ch) return false;
+      var c = ch.charCodeAt(0);
+      return (c >= 0x0621 && c <= 0x064A) || (c >= 0x61 && c <= 0x7a);
+    }
+
+    function normChar(ch) {
+      var c = ch.charCodeAt(0);
+      if (c === 0x0640) return '';
+      if (c >= 0x064B && c <= 0x0652) return '';
+      if (c === 0x0670) return '';
+      if (c === 0x0622 || c === 0x0623 || c === 0x0625 || c === 0x0671) return 'ا';
+      if (c === 0x0649 || c === 0x0626) return 'ي';
+      if (c === 0x0624) return 'و';
+      if (c === 0x0629) return 'ه';
+      var low = ch.toLowerCase();
+      if (low.length === 1 && LEET[low]) return LEET[low];
+      return low;
+    }
+
+    /* one normalised string with a map back to the original characters, plus a
+       copy with runs of the same letter squeezed (شرموووووط -> شرموط) */
+    function build(text) {
+      var flat = '', fmap = [], i, k, n;
+      for (i = 0; i < text.length; i++) {
+        n = normChar(text.charAt(i));
+        if (!n) continue;
+        for (k = 0; k < n.length; k++) { flat += n.charAt(k); fmap.push(i); }
+      }
+      var col = '', cs = [], ce = [];
+      for (i = 0; i < flat.length; i++) {
+        var ch = flat.charAt(i);
+        if (col && ch !== ' ' && col.charAt(col.length - 1) === ch) {
+          ce[ce.length - 1] = fmap[i];
+        } else {
+          col += ch; cs.push(fmap[i]); ce.push(fmap[i]);
+        }
+      }
+      return { col: col, cs: cs, ce: ce };
+    }
+
+    /* the same text with every gap removed, for "ك س م ك" */
+    function squash(text) {
+      var s = '', smap = [], i, n;
+      for (i = 0; i < text.length; i++) {
+        n = normChar(text.charAt(i));
+        if (!n) continue;
+        for (var k = 0; k < n.length; k++) {
+          if (isLetter(n.charAt(k))) { s += n.charAt(k); smap.push(i); }
+        }
+      }
+      return { s: s, map: smap };
+    }
+
+    function normWord(w) {
+      var b = build(w);
+      return b.col;
+    }
+
+    var AR = [], EN = [], SQ = [];
+    AR_RAW.forEach(function (w) {
+      var n = normWord(w);
+      if (!n) return;
+      AR.push(n);
+      if (n.length >= 4) SQ.push(n);
+    });
+    EN_RAW.forEach(function (w) {
+      var n = normWord(w);
+      if (!n) return;
+      EN.push(n);
+      if (n.length >= 4) SQ.push(n);
+    });
+
+    function addHit(hits, a, b) {
+      if (a > b) return;
+      hits.push([a, b]);
+    }
+
+    function scanWords(b, words, hits) {
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i], from = 0, p;
+        while ((p = b.col.indexOf(w, from)) !== -1) {
+          from = p + 1;
+          var before = p > 0 ? b.col.charAt(p - 1) : '';
+          var after = b.col.charAt(p + w.length);
+          if (isLetter(before)) {
+            var before2 = p > 1 ? b.col.charAt(p - 2) : '';
+            if (!(PREFIX_CH[before] && !isLetter(before2))) continue;
+          }
+          if (isLetter(after)) {
+            var end = p + w.length;
+            while (end < b.col.length && isLetter(b.col.charAt(end))) end++;
+            if (!SUFFIX[b.col.slice(p + w.length, end)]) continue;
+          }
+          addHit(hits, b.cs[p], b.ce[p + w.length - 1]);
+        }
+      }
+    }
+
+    function scanSquashed(text, hits) {
+      var q = squash(text);
+      for (var i = 0; i < SQ.length; i++) {
+        var w = SQ[i], from = 0, p;
+        while ((p = q.s.indexOf(w, from)) !== -1) {
+          from = p + 1;
+          var a = q.map[p], b = q.map[p + w.length - 1];
+          var gap = b - a + 1 - w.length;
+          // only for letters split by a space or punctuation, never a solid word
+          if (gap < 1 || gap > 4) continue;
+          addHit(hits, a, b);
+        }
+      }
+    }
+
+    function check(text) {
+      var src = String(text == null ? '' : text);
+      var b = build(src);
+      var hits = [];
+      scanWords(b, AR, hits);
+      scanWords(b, EN, hits);
+      scanSquashed(src, hits);
+      if (!hits.length) return { text: src, hits: 0 };
+      hits.sort(function (x, y) { return x[0] - y[0]; });
+      var out = src.split(''), last = -1;
+      for (var i = 0; i < hits.length; i++) {
+        for (var j = hits[i][0]; j <= hits[i][1]; j++) {
+          if (j > last && out[j] && out[j] !== ' ' && out[j] !== '\n') { out[j] = '*'; last = j; }
+        }
+      }
+      return { text: out.join(''), hits: hits.length };
+    }
+
+    return { check: check, ar: AR, en: EN };
+  })();
+
+  function filterText(s) { return GB_FILTER.check(s); }
 
   /* ---------- crypto ---------- */
 
@@ -1496,6 +1722,7 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
         state.room = msg.room;
         renderPeer();
         renderPrompts();
+        sysNote(t.testNoteShort);
         els.qText.textContent = msg.question || '';
         if (msg.peer && msg.peer.dialect && msg.peer.dialect !== dialect) {
           sysNote(t.widenedMatch(t['d_' + msg.peer.dialect] || msg.peer.dialect));
@@ -1529,7 +1756,7 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
       case 'msg': {
         var text = await unseal(msg);
         if (text === null) break;
-        addBubble(text, false);
+        addBubble(filterText(text).text, false);
         els.typingRow.classList.add('hidden');
         break;
       }
@@ -1573,6 +1800,7 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
         break;
 
       case 'peer_left':
+        if (msg.reason === 'blocked') break;
         state.matched = false;
         stopTicker();
         els.input.disabled = true;
@@ -1598,6 +1826,16 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
 
       case 'reported':
         toast(t.reported);
+        break;
+
+      case 'blocked':
+        state.matched = false;
+        stopTicker();
+        hideOverlay();
+        clearMessages();
+        toast(t.blocked);
+        showWaiting();
+        send({ t: 'start', dialect: dialect });
         break;
 
       case 'idle':
@@ -1637,11 +1875,17 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
     showLanding();
   });
 
-  els.reportBtn.addEventListener('click', function () {
+  els.blockBtn.addEventListener('click', function () {
     if (!state.matched) return;
-    clearMessages();
-    showWaiting();
-    send({ t: 'report' });
+    showOverlay({
+      kind: 'block',
+      title: t.blockTitle,
+      body: t.blockBody,
+      primaryLabel: t.blockYes,
+      secondaryLabel: t.blockNo,
+      onPrimary: function () { hideOverlay(); send({ t: 'block' }); },
+      onSecondary: function () { hideOverlay(); }
+    });
   });
 
   els.composer.addEventListener('submit', async function (e) {
@@ -1649,8 +1893,10 @@ body{background:radial-gradient(1200px 600px at 80% -10%,#FDEEDC 0%,transparent 
     var text = els.input.value.trim();
     if (!text || !state.matched) return;
     els.input.value = '';
-    addBubble(text, true);
-    var payload = await seal(text);
+    var clean = filterText(text);
+    if (clean.hits) toast(t.filtered);
+    addBubble(clean.text, true);
+    var payload = await seal(clean.text);
     send(Object.assign({ t: 'msg' }, payload));
     send({ t: 'typing', on: false });
   });
